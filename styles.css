@@ -36,6 +36,7 @@ p { margin: 0; }
 /* полоса макета */
 .strip { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; padding: 7px var(--g); background: #3A211B; color: #F6E6DD; font-size: 13px; }
 .strip b { color: #F0B995; }
+.strip__v { text-decoration: underline; text-underline-offset: 3px; margin: 0 10px; }
 .strip label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
 .strip input { accent-color: var(--copper-1); margin: 0; width: 16px; height: 16px; }
 

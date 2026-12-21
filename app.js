@@ -3,6 +3,7 @@
   "use strict";
   const { SITE, GROUPS, CATS, CONTRA, PRODUCTS, TYPES, CONCERNS, CARE } = window;
   const $ = (s, el = document) => el.querySelector(s);
+  const B = window.BASE || ""; // путь к общим картинкам: у второго варианта макета «../»
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const low = (s) => s.toLowerCase().replace(/ё/g, "е");
   const money = (v) => (typeof v === "number" ? String(v).replace(/\B(?=(\d{3})+$)/g, " ") + " ₽" : v);
@@ -47,7 +48,7 @@
   };
 
   // ---------- кусочки ----------
-  const pic = (img, alt = "", eager) => (img ? `<img class="photo" src="img/${img}.webp?v=15" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>` : `<span class="ph">${ic("lotus")}</span>`);
+  const pic = (name, alt = "", eager, img = window.PICS?.[name] || name) => (img ? `<img class="photo" src="${B}img/${img}.webp?v=16" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>` : `<span class="ph">${ic("lotus")}</span>`);
   const ask = (t) => (t ? `<p class="ask"><b>Уточнить у студии:</b> ${esc(t)}.</p>` : "");
   const crumbs = (...a) => `<nav class="crumbs wrap" aria-label="Путь">${[["Главная", "#/"], ...a].map(([t, h], i, l) => (i < l.length - 1 ? `<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(t)}</span>`)).join("")}</nav>`;
   const book = (label, what = "", cls = "") => `<button class="btn ${cls}" data-book="${esc(what)}">${ic("cal")}${label}</button>`;
@@ -60,9 +61,9 @@
   };
   // Мягкий перенос для длинных слов вроде «Себобалансирующий»: русских словарей переноса в браузерах часто нет.
   const soft = (t) => t.replace(/([а-яё]{5,})(ирующ|ивающ)(?=[а-яё]{2})/gi, "$1&shy;$2");
-  const good = (p) => `<a class="card good" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><div class="good__p">${p.image ? `<img src="${esc(p.image)}?v=15" alt="" width="600" height="600" loading="lazy">` : ""}</div><div class="good__b"><span class="tag">${esc(p.brand)}</span><b>${soft(esc(p.name))}</b><span>${esc(p.volume)}</span></div></a>`;
+  const good = (p) => `<a class="card good" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><div class="good__p">${p.image ? `<img src="${B}${esc(p.image)}?v=16" alt="" width="600" height="600" loading="lazy">` : ""}</div><div class="good__b"><span class="tag">${esc(p.brand)}</span><b>${soft(esc(p.name))}</b><span>${esc(p.volume)}</span></div></a>`;
   const head = (h, link, text) => `<div class="sec__h"><h2>${h}</h2>${link ? `<a class="more" href="${link}">${text}${ic("chev")}</a>` : ""}</div>`;
-  const cta = () => `<section class="sec wrap"><div class="band band--cta"><img class="band__pic" src="img/candles.webp?v=15" alt=""><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p></div><div>${book("Выбрать услугу и записаться")}</div></div></section>`;
+  const cta = () => `<section class="sec wrap"><div class="band band--cta"><img class="band__pic" src="${B}img/candles.webp?v=16" alt=""><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p></div><div>${book("Выбрать услугу и записаться")}</div></div></section>`;
   const careFor = (key) => {
     const l = (CARE[key] || []).map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
     return l.length ? `<section class="sec wrap">${head("Уход дома после процедуры", "#/kosmetika", "Вся косметика")}${ask("подборку средств, её составлял не косметолог")}<div class="rail">${l.map(good).join("")}</div></section>` : "";
@@ -81,16 +82,18 @@
 
   // ---------- страницы: t — заголовок, u — нынешний адрес, h — разметка, after — обработчики ----------
   const home = () => ({ t: "Студия красоты и SPA в Шуе", u: "/", h: `
-    <section class="hero"><div class="hero__in"><picture class="hero__bg"><source media="(max-width: 640px)" srcset="img/hero.webp?v=13"><img src="img/hero-mid.webp?v=13" srcset="img/hero-mid.webp?v=13 2200w, img/hero-wide.webp?v=13 4400w" sizes="max(100vw, 1430px)" alt="" fetchpriority="high"></picture>
-      <div class="hero__txt"><div class="hero__logo"><img class="hero__lotus" src="img/lotus.webp?v=15" alt=""><img src="img/logo.webp?v=9" alt="Julia Studio beauty and spa"></div><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p>${book("Записаться")}</div></div></section>
+    <section class="hero"><div class="hero__in"><picture class="hero__bg"><source media="(max-width: 640px)" srcset="${B}img/hero.webp?v=13"><img src="${B}img/hero-mid.webp?v=13" srcset="${B}img/hero-mid.webp?v=13 2200w, ${B}img/hero-wide.webp?v=13 4400w" sizes="max(100vw, 1430px)" alt="" fetchpriority="high"></picture>
+      <div class="hero__txt"><div class="hero__logo"><img class="hero__lotus" src="${B}img/lotus.webp?v=16" alt=""><img src="${B}img/logo.webp?v=9" alt="Julia Studio beauty and spa"></div><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p>${book("Записаться")}</div></div></section>
     <section class="sec wrap">${head("Направления услуг", "#/uslugi", "Все услуги")}<div class="dirs">${GROUPS.map((g) => `<a class="card dir" href="#/uslugi/gruppa/${g.id}">${ic(g.icon)}<span>${g.br}</span>${go}</a>`).join("")}</div></section>
     <section class="sec wrap">${head("Популярные услуги", "#/uslugi", "Весь каталог услуг")}<div class="pops">${["resolady", "s24", "bbglowskin"].map((s) => PROC.get(s)).map((p) => `<a class="card pop" href="${procUrl(p)}">${pic(p.img)}<div class="pop__b"><h3>${esc(p.name)}</h3><div class="price">${nb(from(p))}</div><div class="dur">${esc(p.dur)}</div>${go}</div></a>`).join("")}</div>
       ${ask("какие три услуги показать здесь. На эскизе третьим был «Скульптурный массаж лица» за 1 500 ₽, на сайте такой услуги нет")}</section>
-    <section class="sec wrap"><div class="band band--shop"><img class="band__pic" src="img/banner.webp?v=15" alt=""><div><h2>Профессиональная<br>косметика</h2><p>Kosmoteros, LeviSsime и ARIECO для ухода за лицом и телом дома</p></div><div><a class="btn" href="#/kosmetika">Перейти в каталог${ic("chev")}</a></div></div></section>
+    <section class="sec wrap"><div class="band band--shop"><img class="band__pic" src="${B}img/banner.webp?v=16" alt=""><div><h2>Профессиональная<br>косметика</h2><p>Kosmoteros, LeviSsime и ARIECO для ухода за лицом и телом дома</p></div><div><a class="btn" href="#/kosmetika">Перейти в каталог${ic("chev")}</a></div></div></section>
     <section class="sec wrap why"><h2>Почему выбирают <span class="name">Julia Studio</span></h2><div>${ic("cal")}Заявка за минуту, время подберёт администратор</div><div>${ic("heart")}Косметолог Юлия Евсеичева, медицинский стаж 14 лет</div><div>${ic("gem")}Аппараты Liftera, EMSculpt, MBT Honor Ice</div><div>${ic("lotus")}Кедровая бочка и SPA для двоих</div></section>
     <section class="sec wrap">${head("Выгодно на курс", "#/akcii", "Все предложения")}<div class="grid grid--3">${OFFERS.slice(0, 3).map(offer).join("")}</div></section>
     <section class="sec wrap">${head("Наша студия", "#/o-studii", "О студии")}<div class="grid grid--3">${["g13", "g2", "g12"].map((g) => `<a class="card tile" href="#/o-studii"><div class="tile__p">${pic(g, "Интерьер студии")}</div></a>`).join("")}</div></section>${cta()}` });
 
+  // Второй вариант макета (папка v2) подменяет главную через window.HOME2, остальные страницы общие.
+  const api = { B, $, esc, nb, money, ic, pic, book, ask, good, from, catFrom, procUrl, inCat, PROC, OFFERS, openBook: (...a) => openBook(...a) };
   const services = (gid) => {
     const g = GROUPS.find((x) => x.id === gid);
     if (gid && !g) return null;
@@ -179,18 +182,18 @@
     const sim = PRODUCTS.filter((x) => x !== p && x.type === p.type && x.concerns.some((c) => p.concerns.includes(c))).slice(0, 8);
     const text = [["Описание", p.about], ["Активные компоненты", p.actives], ["Способ применения", p.usage]].filter((x) => x[1]);
     return { t: p.name, u: p.brand === "ARIECO" ? "new" : "/" + p.brand.toLowerCase(), h: `${crumbs(["Косметика", "#/kosmetika"], [p.brand, "#/kosmetika/" + p.brand.toLowerCase()], [p.name])}
-      <div class="wrap good1"><div class="card good1__p">${p.image ? `<img src="${esc(p.image)}?v=15" alt="${esc(p.name)}" width="600" height="600">` : ""}</div><div class="stack"><div><span class="tag">${esc([p.brand, p.line].filter(Boolean).join(" · "))}</span><h1>${esc(p.name)}</h1><p class="dur">${esc(p.volume)}</p></div>${p.short ? `<p>${esc(p.short)}</p>` : ""}
+      <div class="wrap good1"><div class="card good1__p">${p.image ? `<img src="${B}${esc(p.image)}?v=16" alt="${esc(p.name)}" width="600" height="600">` : ""}</div><div class="stack"><div><span class="tag">${esc([p.brand, p.line].filter(Boolean).join(" · "))}</span><h1>${esc(p.name)}</h1><p class="dur">${esc(p.volume)}</p></div>${p.short ? `<p>${esc(p.short)}</p>` : ""}
       <p class="hint">${ic("tag")}Цену и наличие подскажет администратор</p><div>${book("Спросить о средстве", `${p.brand}: ${p.name}, ${p.volume}`)}</div>
       <div class="card box">${text.map(([h, t], i) => `<details${i ? "" : " open"}><summary>${h}${ic("chev")}</summary><div class="pre">${esc(t)}</div></details>`).join("")}</div></div></div>
       <section class="sec wrap">${sim.length ? `${head("Похожие средства")}<div class="rail">${sim.map(good).join("")}</div>` : ""}</section>` };
   };
 
   const offers = () => ({ t: "Акции", u: "/#discounts", h: `${crumbs(["Акции"])}<section class="sec sec--first wrap"><h1>Акции и абонементы</h1>${ask("действующие акции. На сайте висят старые афиши: прессотерапия там 700 ₽ при цене 900 ₽, карбоновый пилинг 1 700 ₽ при цене 2 300 ₽. Здесь собраны условия со страниц услуг")}<div class="grid grid--3">${OFFERS.map(offer).join("")}</div></section>
-      <section class="sec wrap"><div class="top"><div class="top__t"><h2>Подарочный сертификат</h2><p>На процедуру или программу. Забрать его можно в студии.</p>${book("Заказать сертификат", "Подарочный сертификат")}</div><div class="top__p cert"><img src="img/cert.webp?v=9" alt="Образец подарочного сертификата"></div></div></section>${cta()}` });
+      <section class="sec wrap"><div class="top"><div class="top__t"><h2>Подарочный сертификат</h2><p>На процедуру или программу. Забрать его можно в студии.</p>${book("Заказать сертификат", "Подарочный сертификат")}</div><div class="top__p cert"><img src="${B}img/cert.webp?v=9" alt="Образец подарочного сертификата"></div></div></section>${cta()}` });
 
   const about = () => ({ t: "О студии", u: "/#team", h: `${crumbs(["О студии"])}<div class="wrap"><div class="top"><div class="top__t"><h1>О студии</h1><p>«Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства».</p><p>Юлия Евсеичева</p>${book("Записаться")}</div><div class="top__p">${pic("h1", "Юлия Евсеичева у вывески студии", 1)}</div></div></div>
       <section class="sec wrap">${head("Мастера")}<div class="team"><div class="card tile"><div class="tile__p">${pic("g7", "Юлия Евсеичева")}</div><div class="tile__b"><h3>Юлия Евсеичева</h3><p>Косметолог, топ-мастер перманентного макияжа. Медицинский стаж 14 лет.</p></div></div><div class="card tile"><div class="tile__p">${pic("art-lotus")}</div><div class="tile__b"><h3>Елена</h3><p>Мастер перманентного макияжа.</p></div></div></div>${ask("состав команды, фото и специализации. На нынешнем сайте пункт «Наша команда» в меню есть, а самого раздела нет")}</section>
-      <section class="sec wrap">${head("Фото студии")}<div class="gal">${["g13", "g2", "g10", "g14", "g5", "g9", "g12", "g15", "g11", "g3", "g8", "g6"].map((g, i) => `<button data-pic="${g}" aria-label="Открыть фото ${i + 1}"><img class="photo" src="img/${g}.webp?v=9" alt="" loading="lazy"></button>`).join("")}</div></section>${cta()}` });
+      ${window.PICS ? "" : `<section class="sec wrap">${head("Фото студии")}<div class="gal">${["g13", "g2", "g10", "g14", "g5", "g9", "g12", "g15", "g11", "g3", "g8", "g6"].map((g, i) => `<button data-pic="${g}" aria-label="Открыть фото ${i + 1}"><img class="photo" src="${B}img/${g}.webp?v=9" alt="" loading="lazy"></button>`).join("")}</div></section>`}${cta()}` });
 
   const contacts = () => ({ t: "Контакты", u: "/#contacts", h: `${crumbs(["Контакты"])}<section class="sec sec--first wrap"><h1>Контакты</h1><div class="cols"><div class="card box list">
       <a href="tel:+79109920463">${ic("phone")}<span>${SITE.phone}<small>Администратор</small></span></a>
@@ -258,10 +261,12 @@
     const at = (s) => e.target.closest(s);
     if (at("[data-skip]")) { e.preventDefault(); return $("#main").focus(); }
     if (at('a[href^="tel:"], a[href^="mailto:"], a[href*="t.me/"]')) { e.preventDefault(); return toast("Это макет: звонки и сообщения студии отключены"); }
+    // Фото из карточки перелетает в шапку открытой страницы.
+    if (window.HOME2 && at('a.card[href^="#/"]')) { document.querySelectorAll("[style*=view-transition-name]").forEach((x) => (x.style.viewTransitionName = "")); const im = $("img", at("a")); if (im) im.style.viewTransitionName = "shot"; }
     if (at('a[href^="#/"]')) { linkNav = at("a").hash !== location.hash; if (!linkNav) { closeAll(); scrollTo(0, 0); } if (dlg.open) dlg.close(); return; }
     if (at("[data-book]")) { closeAll(); return openBook(at("[data-book]").dataset.book); }
     if (at("[data-x]") || e.target === dlg) return dlg.close();
-    if (at("[data-pic]")) { dlg.className = "dlg is-pic"; dlg.innerHTML = `${cross}<img src="img/${at("[data-pic]").dataset.pic}.webp?v=9" alt="Фото студии">`; return dlg.showModal(); }
+    if (at("[data-pic]")) { dlg.className = "dlg is-pic"; dlg.innerHTML = `${cross}<img src="${B}img/${at("[data-pic]").dataset.pic}.webp?v=9" alt="Фото студии">`; return dlg.showModal(); }
     if (!at(".head")) closeAll();
   });
   $("#notes").onchange = (e) => document.body.classList.toggle("clean", !e.target.checked);
@@ -274,7 +279,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, ""), [a = "", b, ...r] = h.split("/"), c = r.map(decodeURIComponent).join("/");
     const pages = {
-      "": home, akcii: offers, "o-studii": about, kontakty: contacts,
+      "": () => (window.HOME2 ? window.HOME2(api) : home()), akcii: offers, "o-studii": about, kontakty: contacts,
       uslugi: () => (!b ? services() : b === "gruppa" ? services(c) : c ? procedure(b, c) : category(b)),
       kosmetika: () => (b === "tovar" ? product(c) : shop(b)),
       politika: () => legal("Политика обработки персональных данных", "/tpost/i183dorjt1…"),
@@ -284,6 +289,8 @@
     closeAll();
     if (dlg.open) dlg.close();
     cur = null;
+    const paint = () => {
+    document.body.dataset.page = a || "home";
     $("#main").innerHTML = v.h;
     v.after?.();
     document.title = `${v.t} · макет Julia Studio`;
@@ -291,7 +298,11 @@
     document.querySelectorAll(".nav [data-n]").forEach((n) => (n.dataset.n === a ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current")));
     if (!first) $("#main").focus({ preventScroll: true });
     scrollTo(0, back || 0);
+    const shot = !first && !back && $(".top__p img, .good1__p img");
+    if (shot && window.HOME2) shot.style.viewTransitionName = "shot";
     cur = h; linkNav = false;
+    };
+    if (window.HOME2 && !first && document.startViewTransition && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(paint); else paint();
   }
   addEventListener("hashchange", route);
   route();
