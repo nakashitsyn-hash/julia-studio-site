@@ -109,7 +109,7 @@ window.SHOP2 = (api, brand) => {
         g.globalAlpha = t.a; g.beginPath(); g.roundRect(x, y, w, w, z * .07);
         if (i >= NP) { const [n, a, b, q] = TEX[i - NP], m = tex[n]; if (m?.naturalWidth) { g.save(); g.clip(); g.drawImage(m, a, b, q, q, x, y, w, w); g.restore(); } continue; }
         g.fillStyle = tint.get(t.X + "|" + t.Y) || "#fff"; g.fill();
-        let im = null; if (px > 110 && PRODUCTS[i].image && t.A > .5) { im = big.get(i); if (!im) { im = new Image(); im.onload = () => { im2box(im); wake(); }; im.src = `${B}${PRODUCTS[i].image}?v=16`; big.set(i, im); } if (!im.box) im = null; }
+        let im = null; if (px > 110 && PRODUCTS[i].image && t.A > .5) { im = big.get(i); if (!im) { const one = (im = new Image()); one.onload = () => { im2box(one); wake(); }; im.src = `${B}${PRODUCTS[i].image}?v=16`; big.set(i, im); } if (!im.box) im = null; }
         const o = w * .03 - up; g.drawImage(atlas, (i % 12) * 160, Math.floor(i / 12) * 160, 160, 160, x + o, y + o, w - 2 * o, w - 2 * o); if (im) { /* крупный снимок обрезан по тем же полям */ g.fill(); const [a, b, q] = im.box; g.drawImage(im, a, b, q, q, x + o, y + o, w - 2 * o, w - 2 * o); }
       }
       g.restore(); g.globalAlpha = 1;

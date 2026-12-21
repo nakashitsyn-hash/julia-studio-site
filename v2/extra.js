@@ -29,4 +29,8 @@
     t.finished.finally(() => root.classList.remove("toning"));
   });
   mark();
+
+  // тень под шапкой появляется, когда страница прокручена
+  const top = () => document.body.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", top, { passive: true }); top();
 })();
