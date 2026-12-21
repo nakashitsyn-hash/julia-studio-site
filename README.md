@@ -12,7 +12,7 @@
 
 Заявка из формы никуда не отправляется, звонки и сообщения студии отключены. Галочка «Заметки для студии» вверху страницы показывает, какие цены, фото и тексты ещё нужно уточнить.
 
-Гамма второго варианта меняется кружками в верхней полоске. Ссылка на конкретную: `v2/?c=pudra`, `shalfey`, `lavanda`, `karamel`, `more`.
+Гамма второго варианта меняется кружками в верхней полоске. Ссылка на конкретную: `v2/?c=med`, `pudra`, `shalfey`, `lavanda`, `karamel`, `more`.
 
 ## Запуск
 
@@ -36,5 +36,7 @@
 Фото `img/u-*` взяты с [Unsplash](https://unsplash.com/license), лицензия разрешает бесплатное использование на коммерческих сайтах. Цвет приведён к общему тону. Авторы: [anyutakejbalo](https://unsplash.com/@anyutakejbalo), [benyamin_bohlouli](https://unsplash.com/@benyamin_bohlouli), [goodmanvn2003](https://unsplash.com/@goodmanvn2003), [mahendra_10](https://unsplash.com/@mahendra_10), [nikkusha](https://unsplash.com/@nikkusha), [sixteenmilesout](https://unsplash.com/@sixteenmilesout), [amandadalbjorn](https://unsplash.com/@amandadalbjorn), [angello_pro](https://unsplash.com/@angello_pro), [annapostovaya](https://unsplash.com/@annapostovaya), [bevers](https://unsplash.com/@bevers), [caishan119](https://unsplash.com/@caishan119), [elise_outside](https://unsplash.com/@elise_outside), [enginakyurt](https://unsplash.com/@enginakyurt), [giorgiotrovato](https://unsplash.com/@giorgiotrovato), [heftiba](https://unsplash.com/@heftiba), [huumsauna](https://unsplash.com/@huumsauna), [jayneharr33](https://unsplash.com/@jayneharr33), [jules19](https://unsplash.com/@jules19), [julius_toltesi](https://unsplash.com/@julius_toltesi), [karelysruiz](https://unsplash.com/@karelysruiz), [kate_gliz](https://unsplash.com/@kate_gliz), [lookphoto](https://unsplash.com/@lookphoto), [patientperfect](https://unsplash.com/@patientperfect), [plantadea](https://unsplash.com/@plantadea), [relievemassage](https://unsplash.com/@relievemassage), [rosarafael](https://unsplash.com/@rosarafael), [runejohs](https://unsplash.com/@runejohs), [sasun1990](https://unsplash.com/@sasun1990), [soheilkmp](https://unsplash.com/@soheilkmp), [surprisechef](https://unsplash.com/@surprisechef), [thlt_lcx](https://unsplash.com/@thlt_lcx), [vijev](https://unsplash.com/@vijev).
 
 Логотипы Kosmoteros, LeviSsime и ARIECO принадлежат владельцам марок. LeviSsime взят с levissime.ru, два других сняты с фото упаковки; перед запуском сайта лучше запросить исходные файлы у поставщиков.
+
+Лотос на первом экране второго варианта — картинка, присланная заказчиком (`img/lotus-photo.webp`, вырезана из тёмного фона), оживлена шейдером `v2/photolotus.js`. Прежний объёмный лотос открывается по ссылке `v2/?lotus=3d`. Основная гамма второго варианта «Медь» снята по цветам с эскиза, который выбрал заказчик.
 
 Живые фоны второго варианта сделаны на [Paper Shaders](https://github.com/paper-design/shaders) 0.0.84 (Apache-2.0, © Lost Coast Labs), копия с лицензией лежит в `v2/vendor/paper-shaders`. Фоны подключаются как модуль, поэтому видны только при открытии через сервер, например на GitHub Pages; при открытии файла двойным щелчком остаётся обычный фон.

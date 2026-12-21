@@ -47,8 +47,7 @@ window.HOME2 = (api) => {
 
   <section class="rit wrap" id="rit" style="--n:${RITUAL.length}"><div class="rit__s"><div class="fx" data-fx="dusk" aria-hidden="true"></div><div class="wrap rit__g">
       <div class="dial"><div class="dial__p">${RITUAL.map(([, , , , p, pos], i) => `<img src="${B}img/${p}.webp?v=16" alt="" style="object-position:${pos}" class="${i ? "" : "on"}">`).join("")}</div>
-        <svg viewBox="0 0 200 200" aria-hidden="true">${RITUAL.map(([s, l]) => `<circle cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="${l - 1} 90" stroke-dashoffset="${-s}"/>`).join("")}${RITUAL.map(([s]) => `<circle class="go" cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="0 90" stroke-dashoffset="${-s}"/>`).join("")}</svg>
-        <div class="dial__m" aria-hidden="true">0:00</div></div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">${RITUAL.map(([s, l]) => `<circle cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="${l - 1} 90" stroke-dashoffset="${-s}"/>`).join("")}${RITUAL.map(([s]) => `<circle class="go" cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="0 90" stroke-dashoffset="${-s}"/>`).join("")}</svg></div>
       <div class="rit__t"><h2>«Ложка мёда» по&nbsp;минутам</h2><ol>${RITUAL.map(([s, , t, d], i) => `<li class="${i ? "" : "on"}"><button type="button" data-step="${i}"><time>${clock(s)}</time><span>${t}</span></button><p>${d}</p></li>`).join("")}</ol>
         <div class="rit__f"><a class="btn btn--light" href="${procUrl(PROC.get("spamed"))}">О программе, ${nb(from(PROC.get("spamed")))}</a><a href="#/uslugi/spa">Другие SPA-программы</a></div></div>
   </div></div></section>
@@ -64,7 +63,7 @@ window.HOME2 = (api) => {
   <section class="s2 wrap"><div class="s2__h"><h2>Выгодно на курс</h2><a class="more" href="#/akcii">Все предложения${ic("chev")}</a></div><div class="deals">${OFFERS.slice(0, 4).map(([, t, d, h]) => `<a href="${h}"><h3>${nb(t)}</h3><p>${esc(d)}</p>${ic("chev")}</a>`).join("")}</div></section>
 
 
-  <section class="glow">${img("u-fire")}<i></i><i></i><i></i><i></i><i></i><div class="wrap"><h2>Выберите услугу, время подберёт администратор</h2><p>${SITE.phone}<br>г. ${SITE.city}, ${SITE.address}</p>${book("Записаться")}</div></section>`,
+  <section class="wrap"><div class="glow">${img("candles")}<i></i><i></i><i></i><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p>${book("Выбрать услугу и записаться")}</div></div></section>`,
 
   after() {
     const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -74,11 +73,11 @@ window.HOME2 = (api) => {
     // Объёмный лотос: поворачивается за курсором и к направлению, на которое навели.
     const cvs = $("#lotus canvas");
     let fl = null;
-    try { fl = window.LOTUS(cvs); cvs.flower = fl; } catch (e) { console.warn(e); }
+    try { fl = new URLSearchParams(location.search).get("lotus") === "3d" || !window.PHOTO_LOTUS ? window.LOTUS(cvs) : window.PHOTO_LOTUS(cvs, B + "img/lotus-photo.webp?v=1"); cvs.flower = fl; } catch (e) { console.warn(e); }
     if (!fl) { cvs.hidden = true; $(".lotus__0").hidden = false; }
     else {
       ac.signal.addEventListener("abort", fl.stop);
-      on($(".bloom"), "pointermove", (e) => { if (e.pointerType === "mouse" && !e.target.closest(".way")) fl.lean((e.clientX / innerWidth - 0.5) * 1.1); });
+      on($(".bloom"), "pointermove", (e) => { if (e.pointerType === "mouse" && !e.target.closest(".way")) { if (fl.look) fl.look((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2); else fl.lean((e.clientX / innerWidth - 0.5) * 1.1); } });
       $$(".way").forEach((w) => { on(w, "pointerenter", () => fl.lean(w.dataset.side * 1.2)); on(w, "focus", () => fl.lean(w.dataset.side * 1.2)); });
     }
 
@@ -88,20 +87,27 @@ window.HOME2 = (api) => {
     const folds = $$(".fold__i"), open = (x) => folds.forEach((f) => f.classList.toggle("on", f === x));
     folds.forEach((f) => { on(f, "pointerenter", (e) => e.pointerType === "mouse" && open(f)); on(f, "focusin", () => open(f)); on(f, "click", (e) => { if (!f.classList.contains("on")) { e.preventDefault(); open(f); } }); });
 
-    // Ритуал: прокрутка ведёт стрелку по 90 минутам.
-    const rit = $("#rit"), shots = $$(".dial__p img"), steps = $$(".rit li"), arcs = $$(".dial .go"), min = $(".dial__m");
-    let now = 0;
-    const tick = () => {
-      const r = rit.getBoundingClientRect(), s = rit.firstElementChild, run = Math.max(1, r.height - s.offsetHeight), p = Math.max(0, Math.min(1, (parseFloat(getComputedStyle(s).top) - r.top) / run)), m = p * 90;
-      const i = RITUAL.findLastIndex(([s]) => m >= s);
-      min.textContent = clock(m);
-      arcs.forEach((a, k) => a.setAttribute("stroke-dasharray", `${Math.max(0, Math.min(RITUAL[k][1] - 1, m - RITUAL[k][0]))} 90`));
-      if (i !== now) { now = i; shots.forEach((x, k) => x.classList.toggle("on", k <= i)); steps.forEach((x, k) => x.classList.toggle("on", k === i)); }
+    // «Ложка мёда»: шаг под курсором показывается сразу; без наведения шаги идут по кругу, стрелка бежит по минутам.
+    const rit = $("#rit"), shots = $$(".dial__p img"), steps = $$(".rit li"), arcs = $$(".dial .go");
+    const STEP = 4.2;                                   // секунд на шаг в автоматическом режиме
+    let cur = 0, m = 0, aim = null, hold = false, seenR = false, last = 0, raf2 = 0;
+    const show = (i) => { if (i === cur && shots[i].classList.contains("on")) return; cur = i; shots.forEach((x, k) => x.classList.toggle("on", k <= i)); steps.forEach((x, k) => x.classList.toggle("on", k === i)); };
+    const draw = () => { arcs.forEach((a, k) => a.setAttribute("stroke-dasharray", `${Math.max(0, Math.min(RITUAL[k][1] - 1, m - RITUAL[k][0]))} 90`)); };
+    const loop = (now) => {
+      raf2 = 0; if (!rit.isConnected) return;
+      const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+      if (aim !== null) { m += (aim - m) * (1 - Math.exp(-dt * 7)); if (Math.abs(aim - m) < .05) m = aim; }
+      else if (!calm) { const [s0, len] = RITUAL[cur]; m += (len / STEP) * dt; if (m >= s0 + len) { const n = (cur + 1) % RITUAL.length; if (!n) m = 0; show(n); } }
+      draw();
+      if (seenR && !calm) raf2 = requestAnimationFrame(loop);
     };
-    let raf = 0;
-    on(window, "scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; if (rit.isConnected) tick(); }); }, { passive: true });
-    tick();
-    steps.forEach((x, k) => on(x.firstChild, "click", () => { const r = rit.getBoundingClientRect(), s = rit.firstElementChild; scrollTo({ top: scrollY + r.top - parseFloat(getComputedStyle(s).top) + ((RITUAL[k][0] + 1) / 90) * (r.height - s.offsetHeight), behavior: calm ? "auto" : "smooth" }); }));
+    const go2 = () => { if (!raf2) { last = 0; raf2 = requestAnimationFrame(loop); } };
+    const pickStep = (k) => { hold = true; show(k); aim = RITUAL[k][0] + RITUAL[k][1] - 1; go2(); };
+    steps.forEach((x, k) => { on(x, "pointerenter", (e) => e.pointerType === "mouse" && pickStep(k)); on(x.firstChild, "click", () => pickStep(k)); on(x.firstChild, "focus", () => pickStep(k)); });
+    on(rit, "pointerleave", () => { if (!hold) return; hold = false; m = RITUAL[cur][0]; aim = null; go2(); });
+    const rio = new IntersectionObserver(([e]) => { seenR = e.isIntersecting; if (seenR) go2(); }, { threshold: .25 }); rio.observe(rit);
+    ac.signal.addEventListener("abort", () => rio.disconnect());
+    show(0); draw();
 
     // Задача → фото и процедуры.
     const tabs = $$("[data-need]");
@@ -117,8 +123,27 @@ window.HOME2 = (api) => {
 
     $$("[data-rail]").forEach((b) => on(b, "click", () => { const r = $("#" + b.dataset.rail); r.scrollBy({ left: b.dataset.d * r.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" }); }));
 
+    // Ленту с косметикой можно тянуть мышью: она идёт за курсором, после отпускания докатывается и встаёт на карточку.
+    $$(".shelf__r").forEach((r) => {
+      let x0 = 0, s0 = 0, moved = 0, v = 0, lx = 0, lt = 0, spin = 0, down = false;
+      const glide = () => { v *= .91; r.scrollLeft -= v; if (Math.abs(v) > .4) spin = requestAnimationFrame(glide); else { r.classList.remove("drag"); spin = 0; } };
+      on(r, "pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; cancelAnimationFrame(spin); down = true; moved = 0; v = 0; x0 = lx = e.clientX; lt = e.timeStamp; s0 = r.scrollLeft; });
+      on(window, "pointermove", (e) => {
+        if (!down) return;
+        const dx = e.clientX - x0;
+        if (!moved && Math.abs(dx) < 6) return;
+        if (!moved) { r.classList.add("drag"); r.setPointerCapture?.(e.pointerId); }
+        moved = 1; r.scrollLeft = s0 - dx;
+        const dt = Math.max(1, e.timeStamp - lt); v = ((e.clientX - lx) / dt) * 16; lx = e.clientX; lt = e.timeStamp;
+      });
+      on(window, "pointerup", () => { if (!down) return; down = false; if (moved && !calm && Math.abs(v) > 1) spin = requestAnimationFrame(glide); else r.classList.remove("drag"); });
+      // если ленту тянули, клик по карточке не открывает товар
+      on(r, "click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, { capture: true });
+      on(r, "dragstart", (e) => e.preventDefault());
+    });
+
     // Блики сидят на огоньках свечей: координаты пламени на снимке пересчитываются под размер блока.
-    const flames = () => { const g = $(".glow > img"); if (!g?.naturalWidth) return; const nw = g.naturalWidth, nh = g.naturalHeight, k = Math.max(g.clientWidth / nw, g.clientHeight / nh); $$(".glow i").forEach((el, i) => { const [x, y] = [[.302, .55], [.499, .45], [.235, .135], [.092, .30], [.437, .285]][i]; el.style.left = (g.clientWidth - nw * k) * 0.5 + (1 - x) * nw * k + "px"; el.style.top = (g.clientHeight - nh * k) * 0.55 + y * nh * k + "px"; }); };
+    const flames = () => { const g = $(".glow > img"); if (!g?.naturalWidth || !g.clientHeight) return; const nw = g.naturalWidth, nh = g.naturalHeight, k = Math.max(g.clientWidth / nw, g.clientHeight / nh); $$(".glow i").forEach((el, i) => { const [x, y] = [[.6915, .64], [.7375, .27], [.8025, .27]][i]; el.style.left = g.offsetLeft + (g.clientWidth - nw * k) + x * nw * k + "px"; el.style.top = g.offsetTop + (g.clientHeight - nh * k) * .5 + y * nh * k + "px"; }); };
     on($(".glow > img"), "load", flames); on(window, "resize", flames); flames();
 
     const seen = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: 0.25 });

@@ -12,11 +12,11 @@
   mega.addEventListener("pointerover", swap); mega.addEventListener("focusin", swap);
 
   // ---- гамма: запоминается в браузере, ссылкой передаётся через ?c=имя
-  const TONES = [["pudra", "Пудра и вино"], ["shalfey", "Шалфей"], ["lavanda", "Лаванда"], ["karamel", "Карамель"], ["more", "Морская"]];
+  const TONES = [["med", "Медь, как в первом варианте"], ["pudra", "Пудра и вино"], ["shalfey", "Шалфей"], ["lavanda", "Лаванда"], ["karamel", "Карамель"], ["more", "Морская"]];
   const root = document.documentElement, box = $("#tones");
   box.innerHTML = `<span>Цвет</span>${TONES.map(([k, t]) => `<button type="button" data-tone-set="${k}" title="${t}" aria-label="Гамма: ${t}"></button>`).join("")}`;
-  const mark = () => box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.toneSet === (root.dataset.tone || "pudra")));
-  const set = (k) => { root.dataset.tone = k; try { localStorage.setItem("julia-tone", k); } catch {} const u = new URL(location); u.searchParams.set("c", k); history.replaceState(null, "", u); mark(); dispatchEvent(new Event("tone")); };
+  const mark = () => box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.toneSet === (root.dataset.tone || "med")));
+  const set = (k) => { if (k === "med") delete root.dataset.tone; else root.dataset.tone = k; try { localStorage.setItem("julia-tone", k); } catch {} const u = new URL(location); u.searchParams.set("c", k); history.replaceState(null, "", u); mark(); dispatchEvent(new Event("tone")); };
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const go = () => set(b.dataset.toneSet);
