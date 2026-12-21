@@ -45,7 +45,7 @@ window.HOME2 = (api) => {
   <section class="s2 wrap"><div class="s2__h"><h2>Чем займёмся</h2><a class="more" href="#/uslugi">Все услуги и цены${ic("chev")}</a></div>
     <div class="fold" id="fold">${GROUPS.map((g, i) => `<div class="fold__i${i ? "" : " on"}">${pic(DIRS[g.id][0]).replace("<img", `<img style="object-position:${DIRS[g.id][1]}"`)}<div class="fold__b"><h3><a href="#/uslugi/gruppa/${g.id}">${g.name}</a></h3><div class="fold__l"><div>${g.cats.map((c) => `<a href="#/uslugi/${c}"><span>${esc(CATS[c].name)}</span><b>${nb(catFrom(CATS[c]) || "")}</b></a>`).join("")}</div></div></div></div>`).join("")}</div></section>
 
-  <section class="rit" id="rit" style="--n:${RITUAL.length}"><div class="rit__s"><div class="fx" data-fx="grain" aria-hidden="true"></div><div class="wrap rit__g">
+  <section class="rit wrap" id="rit" style="--n:${RITUAL.length}"><div class="rit__s"><div class="fx" data-fx="dusk" aria-hidden="true"></div><div class="wrap rit__g">
       <div class="dial"><div class="dial__p">${RITUAL.map(([, , , , p, pos], i) => `<img src="${B}img/${p}.webp?v=16" alt="" style="object-position:${pos}" class="${i ? "" : "on"}">`).join("")}</div>
         <svg viewBox="0 0 200 200" aria-hidden="true">${RITUAL.map(([s, l]) => `<circle cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="${l - 1} 90" stroke-dashoffset="${-s}"/>`).join("")}${RITUAL.map(([s]) => `<circle class="go" cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="0 90" stroke-dashoffset="${-s}"/>`).join("")}</svg>
         <div class="dial__m" aria-hidden="true">0:00</div></div>
@@ -92,7 +92,7 @@ window.HOME2 = (api) => {
     const rit = $("#rit"), shots = $$(".dial__p img"), steps = $$(".rit li"), arcs = $$(".dial .go"), min = $(".dial__m");
     let now = 0;
     const tick = () => {
-      const r = rit.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))), m = p * 90;
+      const r = rit.getBoundingClientRect(), s = rit.firstElementChild, run = Math.max(1, r.height - s.offsetHeight), p = Math.max(0, Math.min(1, (parseFloat(getComputedStyle(s).top) - r.top) / run)), m = p * 90;
       const i = RITUAL.findLastIndex(([s]) => m >= s);
       min.textContent = clock(m);
       arcs.forEach((a, k) => a.setAttribute("stroke-dasharray", `${Math.max(0, Math.min(RITUAL[k][1] - 1, m - RITUAL[k][0]))} 90`));
@@ -101,7 +101,7 @@ window.HOME2 = (api) => {
     let raf = 0;
     on(window, "scroll", () => { raf ||= requestAnimationFrame(() => { raf = 0; if (rit.isConnected) tick(); }); }, { passive: true });
     tick();
-    steps.forEach((x, k) => on(x.firstChild, "click", () => { const r = rit.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + ((RITUAL[k][0] + 1) / 90) * (r.height - innerHeight), behavior: calm ? "auto" : "smooth" }); }));
+    steps.forEach((x, k) => on(x.firstChild, "click", () => { const r = rit.getBoundingClientRect(), s = rit.firstElementChild; scrollTo({ top: scrollY + r.top - parseFloat(getComputedStyle(s).top) + ((RITUAL[k][0] + 1) / 90) * (r.height - s.offsetHeight), behavior: calm ? "auto" : "smooth" }); }));
 
     // Задача → фото и процедуры.
     const tabs = $$("[data-need]");

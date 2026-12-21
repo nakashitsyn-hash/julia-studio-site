@@ -95,7 +95,7 @@
 
 .quick { position: relative; z-index: 3; display: grid; grid-template-columns: 1.7fr 1fr 1fr auto; align-items: end; gap: 12px; width: min(1000px, calc(100% - 2 * var(--g))); margin: -40px auto 44px; text-align: left; }
 .quick label { display: grid; gap: 7px; min-width: 0; }
-.quick label > span { padding-left: 20px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.quick label > span { text-align: center; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .quick .dd__b { min-height: 58px; padding: 0 18px 0 20px; border: 0; border-radius: 29px; background: #fff; font-size: 16px; font-weight: 500; color: var(--ink); box-shadow: var(--e2); transition: box-shadow .4s var(--out); }
 .quick .dd__b:hover, .quick .dd__b[aria-expanded="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--wine) 35%, transparent), var(--e2); }
 .quick .btn { min-height: 58px; padding-inline: 36px; border-radius: 29px; }
@@ -134,12 +134,13 @@
 .fold__l a:hover { color: var(--glow); }
 
 /* ритуал по минутам */
-.rit { position: relative; height: calc(var(--n) * 55vh + 100vh); margin-top: clamp(64px, 8vw, 116px); background: var(--ink); color: #fff; }
-.rit__s { position: sticky; top: 76px; height: calc(100vh - 76px); display: grid; align-items: center; overflow: hidden; }
+/* «Ложка мёда»: карточка в ширину контента, пока её листают, она стоит на месте */
+.rit { --h: min(560px, calc(100vh - 140px)); position: relative; height: calc(var(--n) * 38vh + var(--h)); margin-top: clamp(64px, 8vw, 116px); color: #fff; }
+.rit__s { position: sticky; top: calc(76px + (100vh - 76px - var(--h)) / 2); height: var(--h); display: grid; align-items: center; overflow: hidden; border-radius: 36px; background: var(--ink); box-shadow: var(--e3); }
 .rit__s > .fx { position: absolute; inset: 0; opacity: .9; }
 .rit__g { position: relative; }
-.rit__g { display: grid; grid-template-columns: auto minmax(0, 520px); justify-content: center; gap: clamp(30px, 6vw, 90px); align-items: center; }
-.dial { position: relative; width: min(36vw, 58vh, 460px); aspect-ratio: 1; }
+.rit__g { display: grid; grid-template-columns: auto minmax(0, 500px); justify-content: center; gap: clamp(30px, 5vw, 76px); align-items: center; padding: 34px clamp(24px, 4vw, 56px); }
+.dial { position: relative; width: min(32vw, calc(var(--h) - 90px), 430px); aspect-ratio: 1; }
 .dial__p { position: absolute; inset: 5.5%; border-radius: 50%; overflow: hidden; }
 .dial__p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: circle(0 at 50% 100%); transform: scale(1.14); transition: clip-path 1.1s var(--out), transform 1.6s var(--out); }
 .dial__p img.on { clip-path: circle(142% at 50% 100%); transform: none; }
@@ -160,10 +161,14 @@
 
 /* с чего начать */
 .need { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 40px; align-items: center; }
-.need [role="tablist"] { margin-top: 26px; display: grid; justify-items: start; }
-.need [role="tab"] { min-height: 52px; padding: 6px 0; border: 0; background: linear-gradient(var(--wine), var(--wine)) 0 88% / 0 2px no-repeat; text-align: left; font: 400 clamp(21px, 1.9vw, 27px)/1.2 var(--serif); color: var(--muted); transition: background-size .6s var(--out), color .3s; }
-.need [role="tab"]:hover { color: var(--wine); }
-.need [role="tab"][aria-selected="true"] { color: var(--wine); background-size: 100% 2px; }
+.need [role="tablist"] { display: grid; gap: 6px; margin-top: 26px; max-width: 380px; }
+.need [role="tab"] { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; padding: 0 20px 0 22px; border: 0; border-radius: 29px; background: transparent; text-align: left; font: 400 clamp(20px, 1.7vw, 24px)/1.15 var(--serif); color: var(--ink-2); transition: background .35s, color .35s, box-shadow .45s var(--out), transform .45s var(--out); }
+.need [role="tab"]::after { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg) translateX(-6px); opacity: 0; transition: transform .45s var(--out), opacity .3s; }
+.need [role="tab"]:hover { background: color-mix(in srgb, var(--blush) 55%, #fff); color: var(--ink); }
+.need [role="tab"]:hover::after { opacity: .5; transform: rotate(45deg); }
+.need [role="tab"][aria-selected="true"] { background: var(--wine); color: #fff; transform: translateX(6px); }
+.need [role="tab"][aria-selected="true"]::after { opacity: 1; transform: rotate(45deg); }
+.need [role="tab"]:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .need .ask { margin-top: 18px; }
 .need__p { position: relative; padding: 0 0 70px; }
 .need__i { position: relative; width: 82%; aspect-ratio: 1.22; border-radius: var(--r-lg); overflow: hidden; background: var(--blush); }
@@ -453,9 +458,10 @@
   .fold__i.on { height: 430px; }
   .fold__i > .photo { width: 100%; }
   .need, .who { grid-template-columns: minmax(0, 1fr); }
-  .need [role="tablist"] { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px calc(var(--g) * -1) 0; padding-inline: var(--g); }
+  .need [role="tablist"] { display: flex; max-width: none; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px calc(var(--g) * -1) 0; padding-inline: var(--g); }
   .need [role="tab"] { flex: none; min-height: 46px; padding: 6px 18px; border-radius: 23px; background: var(--blush); font: 500 16px/1.2 var(--sans); color: var(--ink); }
-  .need [role="tab"][aria-selected="true"] { background: var(--wine); color: #fff; }
+  .need [role="tab"][aria-selected="true"] { background: var(--wine); color: #fff; transform: none; }
+  .need [role="tab"]::after { display: none; }
   .v2 .top { min-height: 0; }
   .v2 .top__t { padding: 26px 26px 30px; }
   .v2 .top__p:not(.cert) { margin: 14px 14px 0; min-height: 0; height: 280px; }
@@ -480,13 +486,14 @@
   .lotus canvas { width: 100%; }
   .quick { grid-template-columns: 1fr 1fr; margin: -26px auto 30px; gap: 12px 10px; }
   .quick label:first-child { grid-column: 1 / -1; }
-  .quick label > span { padding-left: 16px; font-size: 13px; }
+  .quick label > span { font-size: 13px; }
   .quick .dd__b { min-height: 52px; padding-inline: 16px 12px; }
   .quick .btn { grid-column: 1 / -1; min-height: 54px; }
   .line li { font-size: 21px; padding: 12px 20px; }
-  .rit__s { top: 64px; height: calc(100svh - 64px); align-items: start; }
-  .rit__g { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 18px; justify-items: center; }
-  .dial { width: min(74vw, 38svh); }
+  .rit { --h: min(660px, calc(100svh - 84px)); height: calc(var(--n) * 34vh + var(--h)); }
+  .rit__s { top: 74px; border-radius: 28px; align-items: start; }
+  .rit__g { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 18px 20px; justify-items: center; }
+  .dial { width: min(62vw, 32svh); }
   .rit__t { width: 100%; }
   .v2 .rit h2 { font-size: 30px; text-align: center; }
   .rit ol { margin: 12px 0 14px; }
@@ -494,6 +501,7 @@
   .rit li p { font-size: 15px; padding-left: 0; }
   .rit li.on p { padding-bottom: 10px; }
   .rit__f { justify-content: center; gap: 4px 20px; }
+  .rit__f > a:last-child { display: none; }
   .need__p { padding: 0; }
   .need__i { width: 100%; }
   .need__b { position: relative; width: auto; margin: -34px 12px 0; padding: 20px; }
@@ -526,8 +534,8 @@
 .cat__n a, .seg span { box-shadow: var(--e1); }
 .cat__n [aria-current], .seg input:checked + span, .cos fieldset input:checked + span, .need [role="tab"][aria-selected="true"] { box-shadow: var(--eb); }
 .pk > button, .arrows button { box-shadow: var(--e1); }
-.dial__p { box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6); }
-.dial__m { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5); }
+.dial__p { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .55); }
+.dial__m { box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45); }
 .v2 .round { box-shadow: var(--e1); }
 .v2 .inp, .pick .inp { box-shadow: var(--e1); }
 .v2 .dlg { box-shadow: var(--e3); }
