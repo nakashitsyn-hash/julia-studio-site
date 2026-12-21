@@ -298,6 +298,8 @@
     v.after?.();
     document.title = `${v.t} · макет Julia Studio`;
     $("#strip-url").textContent = v.u === "new" ? "· новая страница, на сайте её нет" : v.u ? `· сейчас на сайте: julia-spa.ru${v.u}` : "";
+    // переключатель вариантов ведёт на ту же страницу в другом варианте
+    document.querySelectorAll(".vers a").forEach((x) => (x.hash = location.hash));
     document.querySelectorAll(".nav [data-n]").forEach((n) => (n.dataset.n === a ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current")));
     if (!first) $("#main").focus({ preventScroll: true });
     scrollTo(0, back || 0);

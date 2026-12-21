@@ -25,7 +25,7 @@
 .v2 h2 { font-size: clamp(32px, 3.9vw, 52px); }
 .v2 h3 { font-size: 23px; }
 .v2 .strip { background: var(--ink); color: var(--pale); }
-.v2 .strip b { color: var(--glow); }
+.v2 .vers a[aria-current] { background: var(--pale); color: var(--ink); }
 
 [data-tone="pudra"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FFFCFB; --bg-2: #F8E7E4; --ink: #4A2A33; --ink-s: #775760; --muted: #8E6F77; --wine: #93485F; --wine-2: #AE6177; --wine-3: #74364A; --gold: #B58C4A; --line: #F0DCD9; --blush: #F8E3E0; --glow: #F5D394; --l1: #FFF6ED; --l2: #FBDBDA; --l3: #D96B87; --p0: #FFF1E6; --p1: #B48FD0; --p2: #EE7F92; --p3: #F59F7C; --p4: #F6C45E; }
 /* цветовые гаммы: переключатель в верхней полоске, в ссылке ?c=shalfey и т. д. */
@@ -473,7 +473,7 @@
   .v2 .top__p:not(.cert) { margin: 14px 14px 0; min-height: 0; height: 280px; }
 }
 @media (max-width: 760px) {
-  .tones { margin-left: 0; order: 3; } .tones button { width: 36px; height: 36px; }
+  .tones { margin-left: 0; order: 3; gap: 0; } .v2 .strip { column-gap: 4px; } .tones button { width: 30px; height: 36px; }
   .cat__n, .seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); }
   .cat__n a { flex: none; }
   .v2 .bn h3 { font-size: 20px; hyphens: auto; } .v2 .bn--0 h3 { font-size: 30px; }
