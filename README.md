@@ -22,7 +22,7 @@
 - `products.js` — косметика
 - `app.js` — страницы и переходы между ними
 - `styles.css` — оформление
-- `v2` — второй вариант: своя главная (`home.js`), оформление (`v2.css`) и замена фото (`pics.js`), остальные страницы общие
+- `v2` — второй вариант: своя главная (`home.js`), объёмный лотос (`lotus.js`), косметика (`shop.js`), оформление (`v2.css`) и список картинок (`pics.js`); остальные страницы общие
 - `img/g` — фото косметики без фона, `img/art-*` — картинки для процедур без фото
 
 После правки файла увеличьте номер `?v=` у него в `index.html`, иначе браузер может показать старую версию.
@@ -30,3 +30,5 @@
 ## Фото
 
 Снимки мастеров, кабинетов и процедур принадлежат Julia Studio, фото косметики — производителям. Первый экран, оба баннера и картинки `img/art-*`, `img/ai-*` сгенерированы нейросетью. Во втором варианте реальных фото студии нет.
+
+Фото `img/u-*` взяты с [Unsplash](https://unsplash.com/license), лицензия разрешает бесплатное использование на коммерческих сайтах. Цвет приведён к общему тону. Авторы: [amandadalbjorn](https://unsplash.com/@amandadalbjorn), [angello_pro](https://unsplash.com/@angello_pro), [annapostovaya](https://unsplash.com/@annapostovaya), [bevers](https://unsplash.com/@bevers), [caishan119](https://unsplash.com/@caishan119), [elise_outside](https://unsplash.com/@elise_outside), [enginakyurt](https://unsplash.com/@enginakyurt), [giorgiotrovato](https://unsplash.com/@giorgiotrovato), [heftiba](https://unsplash.com/@heftiba), [huumsauna](https://unsplash.com/@huumsauna), [jayneharr33](https://unsplash.com/@jayneharr33), [jules19](https://unsplash.com/@jules19), [julius_toltesi](https://unsplash.com/@julius_toltesi), [karelysruiz](https://unsplash.com/@karelysruiz), [kate_gliz](https://unsplash.com/@kate_gliz), [lookphoto](https://unsplash.com/@lookphoto), [patientperfect](https://unsplash.com/@patientperfect), [plantadea](https://unsplash.com/@plantadea), [relievemassage](https://unsplash.com/@relievemassage), [rosarafael](https://unsplash.com/@rosarafael), [runejohs](https://unsplash.com/@runejohs), [sasun1990](https://unsplash.com/@sasun1990), [soheilkmp](https://unsplash.com/@soheilkmp), [surprisechef](https://unsplash.com/@surprisechef), [thlt_lcx](https://unsplash.com/@thlt_lcx), [vijev](https://unsplash.com/@vijev).

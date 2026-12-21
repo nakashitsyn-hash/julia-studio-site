@@ -32,7 +32,7 @@
   const PROC = new Map();
   for (const [cid, c] of Object.entries(CATS)) {
     for (const [slug, name, from, dur, lead, prices, x = {}] of c.items || []) {
-      PROC.set(slug, { slug, name, from, dur, lead, prices, cid, ...x, img: x.img === undefined ? slug : x.img, pic: x.art ? "art-" + x.art : x.img === undefined ? slug : x.img });
+      PROC.set(slug, { slug, name, from, dur, lead, prices, cid, ...x, img: x.img === undefined ? slug : x.img, pic: window.PICS?.["@" + slug] || (x.art ? "art-" + x.art : x.img === undefined ? slug : x.img) });
     }
   }
   const inCat = (id) => [...PROC.values()].filter((p) => p.cid === id);
@@ -151,6 +151,7 @@
   const shop = (bi) => {
     const b = BRANDS.find((x) => x[0].toLowerCase() === bi);
     if (bi && !b) return null;
+    if (window.SHOP2) return window.SHOP2({ ...api, low, plural, crumbs, cta, BRANDS, flt }, b);
     const base = PRODUCTS.filter((p) => !b || p.brand === b[0]);
     let lim = 24;
     const opts = (l, v, all) => `<option value="">${all}</option>` + l.map((t) => `<option value="${t.id}"${v === t.id ? " selected" : ""}>${t.label}</option>`).join("");
