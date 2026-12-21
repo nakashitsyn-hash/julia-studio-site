@@ -35,8 +35,8 @@ window.HOME2 = (api) => {
   const rail = (id, name) => `<div class="arrows"><button type="button" data-rail="${id}" data-d="-1" aria-label="${name}: назад">${ic("chev")}</button><button type="button" data-rail="${id}" data-d="1" aria-label="${name}: вперёд">${ic("chev")}</button></div>`;
 
   return { t: "Студия красоты и SPA в Шуе", u: "/", h: `
-  <section class="bloom"><div class="fx" data-fx="mesh" aria-hidden="true"></div><div class="fx fx--rays" data-fx="rays" aria-hidden="true"></div><div class="wrap bloom__h"><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p></div>
-    <div class="lotus" id="lotus"><i></i><i></i><i></i><canvas aria-hidden="true"></canvas><img class="lotus__0" src="${B}img/art-lotus.webp?v=18" alt="" hidden>${ways}</div>
+  <section class="bloom"><div class="fx" data-fx="mesh" aria-hidden="true"></div><div class="fx fx--rays" data-fx="rays" aria-hidden="true"></div><img class="bloom__v" src="${B}img/vetvi.webp?v=1" alt="" width="1500" height="1100"><div class="wrap bloom__h"><div class="bloom__m"><img src="${B}img/lotus.webp?v=18" alt=""><img src="${B}img/logo.webp?v=9" alt="Julia Studio beauty and spa"></div><h1><span>Студия красоты</span> <span>и SPA в Шуе</span></h1><p><span>Уход за лицом и телом, аппаратная</span> <span>косметология и профессиональная косметика</span></p></div>
+    <div class="lotus" id="lotus"><i></i><i></i><i></i><canvas aria-hidden="true"></canvas><img class="lotus__0" alt="" hidden>${ways}</div>
     <form class="quick" id="quick"><label><span>Что хотите сделать</span><select name="s"><option value="">Помогите выбрать</option>${GROUPS.map((g) => `<optgroup label="${g.name}">${g.cats.map((c) => `<option>${esc(CATS[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label><span>День</span><select name="d"><option>Любой</option><option>Будни</option><option>Выходные</option></select></label><label><span>Время</span><select name="h"><option>Любое</option><option>Утро</option><option>День</option><option>Вечер</option></select></label><button class="btn">Записаться</button></form></section>
 
@@ -74,7 +74,10 @@ window.HOME2 = (api) => {
     const cvs = $("#lotus canvas");
     let fl = null;
     try { fl = new URLSearchParams(location.search).get("lotus") === "3d" || !window.PHOTO_LOTUS ? window.LOTUS(cvs) : window.PHOTO_LOTUS(cvs, B + "img/lotus-parts.webp?v=1"); cvs.flower = fl; } catch (e) { console.warn(e); }
-    if (!fl) { cvs.hidden = true; $(".lotus__0").hidden = false; }
+    // нет WebGL или браузер отобрал его у страницы: вместо анимации обычная картинка того же цветка
+    const still = () => { const im = $(".lotus__0"); if (!im) return; cvs.hidden = true; im.src = B + "img/lotus-photo.webp"; im.hidden = false; };
+    if (fl) on(cvs, "webglcontextlost", still);
+    if (!fl) still();
     else {
       ac.signal.addEventListener("abort", fl.stop);
       on($(".bloom"), "pointermove", (e) => { if (e.pointerType === "mouse" && !e.target.closest(".way")) { if (fl.look) fl.look((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2); else fl.lean((e.clientX / innerWidth - 0.5) * 1.1); } });
