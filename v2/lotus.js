@@ -47,7 +47,7 @@ window.LOTUS = (cv) => {
   }`;
   const FS = `#version 300 es
   precision highp float;
-  in vec3 P, N; in vec2 Q; in float K, R, S, O; out vec4 C;
+  in vec3 P, N; in vec2 Q; in float K, R, S, O; out vec4 C; uniform vec3 c1, c2, c3;
   float h1(float x) { return fract(sin(x*127.1)*43758.5453); }
   float ns(float x) { float i=floor(x), f=fract(x); return mix(h1(i), h1(i+1.), f*f*(3.-2.*f)); }
   void main() {
@@ -63,7 +63,7 @@ window.LOTUS = (cv) => {
       float fan = u*(1.1+.5*(1.-v));                                   // жилки сходятся к основанию и кончику
       float vein = ns(fan*26.+S*50.)*.6 + ns(fan*61.+S*90.)*.4;
       float fine = smoothstep(.35,.75,vein);
-      vec3 base = vec3(1.,.965,.93), mid = vec3(.985,.86,.855), tip = vec3(.85,.42,.53);
+      vec3 base = c1, mid = c2, tip = c3;
       float g = pow(v, 1.55) + (vein-.5)*.12 + edge*edge*.13*v;
       col = mix(base, mid, smoothstep(.14,.66,g)); col = mix(col, tip, smoothstep(.55,1.08,g)*(.72+.28*R));
       col *= 1. - fine*.04*(1.-v*.4);
@@ -77,13 +77,15 @@ window.LOTUS = (cv) => {
     lit += col*vec3(1.,.80,.76)*tr*(K<.5 ? .5 : .1);
     float spec = pow(max(dot(n, normalize(L+V)),0.), 26.)*gloss, rim = pow(1.-abs(face), 3.)*.22;
     lit += spec + rim*vec3(1.,.86,.86);
-    lit *= mix(vec3(.80,.50,.54), vec3(1.), ao);
+    lit *= mix(mix(c3, vec3(.62), .35), vec3(1.), ao);
     C = vec4(min(lit, vec3(1.)), 1.);
   }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
-  const U = (n) => gl.getUniformLocation(pr, n), u = { T: U("T"), breath: U("breath"), yaw: U("yaw"), pitch: U("pitch"), asp: U("asp"), zoom: U("zoom"), shift: U("shift") };
+  const U = (n) => gl.getUniformLocation(pr, n), u = { T: U("T"), breath: U("breath"), yaw: U("yaw"), pitch: U("pitch"), asp: U("asp"), zoom: U("zoom"), shift: U("shift"), c1: U("c1"), c2: U("c2"), c3: U("c3") };
+  const hex = (n) => { const v = getComputedStyle(document.body).getPropertyValue(n).trim(); return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255); };
+  const paint = () => { ["1", "2", "3"].forEach((n) => gl.uniform3fv(u["c" + n], hex("--l" + n))); go(); };
 
   // сетка одного лепестка
   const NX = 16, NY = 30, vx = [], ix = [];
@@ -103,26 +105,29 @@ window.LOTUS = (cv) => {
   for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(1 + i); gl.vertexAttribPointer(1 + i, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(1 + i, 1); }
   gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
 
-  let raf = 0, on = true, t0 = 0, yaw = .22, tx = 0, lean = 0;
+  let raf = 0, on = true, t0 = 0, last = 0, yaw = .22, tx = 0, goal = 0, lean = 0, vel = 0;
   const frame = (now) => {
     raf = 0; if (!cv.isConnected) return stop();
     t0 ||= now;
-    const t = calm ? 9 : (now - t0) / 1000, dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    const t = calm ? 9 : (now - t0) / 1000, dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(2.4e6 / Math.max(1, cv.clientWidth * cv.clientHeight))), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    lean += (tx - lean) * .05;
+    // Мягкая пружина: цель сначала сглаживается, скорость поворота ограничена, шаг не зависит от частоты кадров.
+    const dt = Math.min(.034, last ? (now - last) / 1000 : .016); last = now;
+    goal += (tx - goal) * (1 - Math.exp(-dt * 3.2));
+    vel += ((goal - lean) * 9 - vel * 6) * dt; vel = Math.max(-.55, Math.min(.55, vel)); lean += vel * dt;
     const o = 1 - Math.pow(1 - Math.min(1, t / 3.6), 3);
-    yaw = .22 + (1 - o) * -.9 + lean * .5 + (calm ? 0 : Math.sin(t * .16) * .12);
+    yaw = .22 + (1 - o) * -.9 + lean * .42 + (calm ? 0 : Math.sin(t * .16) * .12);
     gl.uniform1f(u.T, t); gl.uniform1f(u.breath, calm ? 0 : Math.sin(t * .75) * .035); gl.uniform1f(u.yaw, yaw);
     gl.uniform1f(u.pitch, .56 - (1 - o) * .3); gl.uniform1f(u.asp, w / h); gl.uniform1f(u.zoom, Math.min(1.27, w / h / 1.27) * (.86 + .14 * o)); gl.uniform2f(u.shift, 0, -.25);
     gl.drawElementsInstanced(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0, inst.length / 12);
     if (on && !calm) raf = requestAnimationFrame(frame);
   };
   const go = () => { raf ||= requestAnimationFrame(frame); };
-  const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) go(); });
+  const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; last = 0; if (on) go(); });
   io.observe(cv);
   const ro = new ResizeObserver(go); ro.observe(cv);
-  function stop() { on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
-  go();
-  return { stop, lean: (x) => { tx = x; } };
+  function stop() { on = false; removeEventListener("tone", paint); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+  addEventListener("tone", paint); paint();
+  return { stop, lean: (x) => { tx = x; }, get yaw() { return yaw; } };
 };

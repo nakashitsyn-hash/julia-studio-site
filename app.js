@@ -97,6 +97,7 @@
   const services = (gid) => {
     const g = GROUPS.find((x) => x.id === gid);
     if (gid && !g) return null;
+    if (window.CAT2) return window.CAT2({ ...api, low, plural, crumbs, cta }, g);
     return { t: g ? g.name : "Услуги и цены", u: "/#service", h: `${crumbs(...(g ? [["Услуги", "#/uslugi"], [g.name]] : [["Услуги"]]))}
       <section class="sec sec--first wrap"><h1>${g ? g.name : "Услуги и цены"}</h1>
       <nav class="pills" aria-label="Направления"><a class="pill" href="#/uslugi"${g ? "" : ' aria-current="page"'}>Все</a>${GROUPS.map((x) => `<a class="pill" href="#/uslugi/gruppa/${x.id}"${x === g ? ' aria-current="page"' : ""}>${x.name}</a>`).join("")}</nav>
@@ -218,6 +219,7 @@
     <div class="foot__n"><b>Услуги</b>${GROUPS.map((g) => `<a href="#/uslugi/gruppa/${g.id}">${g.name}</a>`).join("")}</div><div class="foot__n"><b>Студия</b><a href="#/kosmetika">Косметика</a><a href="#/akcii">Акции</a><a href="#/o-studii">О студии</a><a href="#/kontakty">Контакты</a></div>
     <div><b>Связаться</b><div class="foot__c">${ic("phone")}<a href="tel:+79109920463">${SITE.phone}</a></div><div class="foot__c">${ic("pin")}<span>г. ${SITE.city}, ${SITE.address}</span></div></div></div>
     <div class="wrap"><div class="foot__l"><span>Имеются противопоказания, нужна консультация специалиста</span><a href="#/politika">Политика обработки данных</a><a href="#/soglashenie">Пользовательское соглашение</a></div></div>`;
+  window.API = api;
   const mega = $("#mega"), menu = $("#menu"), dd = $(".nav__dd > button"), bg = $(".burger");
   const setOpen = (el, btn, v) => { el.hidden = !v; btn.setAttribute("aria-expanded", String(v)); };
   const closeAll = () => { setOpen(mega, dd, false); setOpen(menu, bg, false); };

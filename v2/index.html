@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex">
+<script>try{const c=new URLSearchParams(location.search).get("c")||localStorage.getItem("julia-tone");if(/^(pudra|shalfey|lavanda|karamel|more)$/.test(c))document.documentElement.dataset.tone=c}catch{}</script>
 <title>Макет сайта Julia Studio, вариант 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=20">
-<link rel="stylesheet" href="v2.css?v=8">
+<link rel="stylesheet" href="v2.css?v=11">
 </head>
 <body class="clean v2">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="petal" clipPathUnits="objectBoundingBox"><path d="M.5 0C.6 .14 1 .38 1 .66C1 .87 .77 1 .5 1C.23 1 0 .87 0 .66C0 .38 .4 .14 .5 0Z"/></clipPath></defs></svg>
 <a class="skip" href="#main" data-skip>К содержимому</a>
 <div class="strip">
   <span><a class="strip__v" href="../">Вариант 1</a> <b>Вариант 2</b> <span id="strip-url"></span></span>
+  <span class="tones" id="tones"></span>
   <label><input type="checkbox" id="notes"> Заметки для студии</label>
 </div>
 <header class="head" id="head"></header>
@@ -27,10 +29,13 @@
 <script>window.BASE = "../";</script>
 <script src="../data.js?v=20"></script>
 <script src="../products.js?v=20"></script>
-<script src="pics.js?v=2"></script>
-<script src="lotus.js?v=3"></script>
-<script src="shop.js?v=2"></script>
-<script src="home.js?v=5"></script>
-<script src="../app.js?v=22"></script>
+<script src="pics.js?v=3"></script>
+<script src="lotus.js?v=5"></script>
+<script src="catalog.js?v=1"></script>
+<script src="shop.js?v=6"></script>
+<script src="home.js?v=7"></script>
+<script src="../app.js?v=23"></script>
+<script src="extra.js?v=1"></script>
+<script src="drop.js?v=1"></script>
 </body>
 </html>

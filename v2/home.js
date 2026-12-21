@@ -11,9 +11,9 @@ window.HOME2 = (api) => {
 
   // Программа «Ложка мёда» по минутам: длительность шагов со страницы программы, чай занимает остаток до 1,5 часа.
   const RITUAL = [
-    [0, 20, "Кедровая бочка", "Прогрев травяным паром. Голова остаётся снаружи, поэтому дышать легко.", "u-sauna", "68% 50%"],
-    [20, 30, "Медовый массаж", "Полчаса ручного массажа после прогрева.", "u-oil", "42% 50%"],
-    [50, 30, "Обёртывание", "Тёплый кокон под термоодеялом.", "art-towels", "45% 50%"],
+    [0, 20, "Кедровая бочка", "Прогрев травяным паром. Голова остаётся снаружи, поэтому дышать легко.", "u-tub", "50% 50%"],
+    [20, 30, "Медовый массаж", "Полчаса ручного массажа после прогрева.", "u-back2", "40% 50%"],
+    [50, 30, "Обёртывание", "Тёплый кокон под термоодеялом.", "u-wrap", "50% 50%"],
     [80, 10, "Травяной чай", "С сухофруктами и без спешки.", "u-tea", "52% 50%"],
   ];
   const clock = (m) => `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
@@ -28,6 +28,8 @@ window.HOME2 = (api) => {
   const needList = (i) => NEEDS[i][2].map((s) => PROC.get(s)).filter(Boolean).map((p) => `<a href="${procUrl(p)}"><span>${esc(p.name)}</span><b>${nb(from(p))}</b></a>`).join("");
 
   const DIRS = { face: ["u-hydra", "62% 50%"], body: ["u-stones2", "34% 50%"], tech: ["u-device", "62% 50%"], spa: ["art-candles", "72% 50%"] };
+  const MARKS = { Kosmoteros: [627, 294], LeviSsime: [740, 236], ARIECO: [1279, 231] };
+  const logo = (b) => `<span class="mark" role="img" aria-label="${b}" style="--m:url(${B}img/mark-${b.toLowerCase()}.webp?v=1);--ar:${MARKS[b][0] / MARKS[b][1]}"></span>`;
   const LINE = ["Liftera", "EMSculpt", "Vela Shape", "RESOLADY", "GeneO+", "MBT Honor Ice", "PRX-T33", "Kosmoteros", "LeviSsime", "ARIECO"];
   const shelf = [0, 4, 8, 12].flatMap((n) => ["Kosmoteros", "ARIECO", "LeviSsime"].map((b) => PRODUCTS.filter((p) => p.brand === b && p.image)[n])).filter(Boolean);
   const rail = (id, name) => `<div class="arrows"><button type="button" data-rail="${id}" data-d="-1" aria-label="${name}: назад">${ic("chev")}</button><button type="button" data-rail="${id}" data-d="1" aria-label="${name}: вперёд">${ic("chev")}</button></div>`;
@@ -38,7 +40,7 @@ window.HOME2 = (api) => {
     <form class="quick" id="quick"><label>Что хотите сделать<select name="s"><option value="">Помогите выбрать</option>${GROUPS.map((g) => `<optgroup label="${g.name}">${g.cats.map((c) => `<option>${esc(CATS[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label>День<select name="d"><option>Любой</option><option>Будни</option><option>Выходные</option></select></label><label>Время<select name="h"><option>Любое</option><option>Утро</option><option>День</option><option>Вечер</option></select></label><button class="btn">Записаться</button></form></section>
 
-  <div class="line" aria-label="Аппараты и косметика студии"><div class="line__t">${[0, 1].map((k) => `<ul${k ? ' aria-hidden="true"' : ""}>${LINE.map((x) => `<li>${x}</li>`).join("")}</ul>`).join("")}</div></div>
+  <div class="line" aria-label="Аппараты и косметика студии"><div class="line__t">${[0, 1].map((k) => `<ul${k ? ' aria-hidden="true"' : ""}>${LINE.map((x) => `<li>${MARKS[x] ? logo(x) : x}</li>`).join("")}</ul>`).join("")}</div></div>
 
   <section class="s2 wrap"><div class="s2__h"><h2>Чем займёмся</h2><a class="more" href="#/uslugi">Все услуги и цены${ic("chev")}</a></div>
     <div class="fold" id="fold">${GROUPS.map((g, i) => `<div class="fold__i${i ? "" : " on"}">${pic(DIRS[g.id][0]).replace("<img", `<img style="object-position:${DIRS[g.id][1]}"`)}<div class="fold__b"><h3><a href="#/uslugi/gruppa/${g.id}">${g.name}</a></h3><div class="fold__l"><div>${g.cats.map((c) => `<a href="#/uslugi/${c}"><span>${esc(CATS[c].name)}</span><b>${nb(catFrom(CATS[c]) || "")}</b></a>`).join("")}</div></div></div></div>`).join("")}</div></section>
@@ -55,14 +57,15 @@ window.HOME2 = (api) => {
     <div class="need__p" id="np" role="tabpanel" aria-labelledby="nt0"><div class="need__i">${pic(NEEDS[0][1], "", 1)}</div><div class="need__b"><div id="nl">${needList(0)}</div>${book("Спросить администратора", "Помогите подобрать процедуру")}</div></div></section>
 
   <section class="shelf"><div class="wrap s2__h"><h2>Косметика, с которой работают в студии</h2><a class="more" href="#/kosmetika">Весь каталог${ic("chev")}</a>${rail("r1", "Косметика")}</div>
+    <div class="wrap marks">${Object.keys(MARKS).map((b) => { const n = PRODUCTS.filter((p) => p.brand === b).length; return `<a href="#/kosmetika/${b.toLowerCase()}">${logo(b)}<span>${n} ${n % 10 === 1 && n % 100 !== 11 ? "средство" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "средства" : "средств"}${ic("chev")}</span></a>`; }).join("")}</div>
     <div class="shelf__r" id="r1">${shelf.map((p) => `<a class="niche" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><span class="niche__p"><img src="${B}${esc(p.image)}?v=16" alt="" loading="lazy" width="600" height="600"></span><span class="tag">${esc(p.brand)}</span><b>${esc(p.name)}</b></a>`).join("")}</div></section>
 
-  <section class="s2 wrap who"><div class="who__p">${pic("ai-bloom")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
+  <section class="s2 wrap who"><div class="who__p">${pic("u-care", "Уход за лицом")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
 
   <section class="s2 wrap"><div class="s2__h"><h2>Выгодно на курс</h2><a class="more" href="#/akcii">Все предложения${ic("chev")}</a></div><div class="deals">${OFFERS.slice(0, 4).map(([, t, d, h]) => `<a href="${h}"><h3>${nb(t)}</h3><p>${esc(d)}</p>${ic("chev")}</a>`).join("")}</div></section>
 
 
-  <section class="glow">${img("art-candles")}<i></i><i></i><i></i><div class="wrap"><h2>Выберите услугу, время подберёт администратор</h2><p>${SITE.phone}<br>г. ${SITE.city}, ${SITE.address}</p>${book("Записаться")}</div></section>`,
+  <section class="glow">${img("u-fire")}<i></i><i></i><i></i><i></i><i></i><div class="wrap"><h2>Выберите услугу, время подберёт администратор</h2><p>${SITE.phone}<br>г. ${SITE.city}, ${SITE.address}</p>${book("Записаться")}</div></section>`,
 
   after() {
     const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -72,7 +75,7 @@ window.HOME2 = (api) => {
     // Объёмный лотос: поворачивается за курсором и к направлению, на которое навели.
     const cvs = $("#lotus canvas");
     let fl = null;
-    try { fl = window.LOTUS(cvs); } catch (e) { console.warn(e); }
+    try { fl = window.LOTUS(cvs); cvs.flower = fl; } catch (e) { console.warn(e); }
     if (!fl) { cvs.hidden = true; $(".lotus__0").hidden = false; }
     else {
       ac.signal.addEventListener("abort", fl.stop);
@@ -116,7 +119,7 @@ window.HOME2 = (api) => {
     $$("[data-rail]").forEach((b) => on(b, "click", () => { const r = $("#" + b.dataset.rail); r.scrollBy({ left: b.dataset.d * r.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" }); }));
 
     // Блики сидят на огоньках свечей: координаты пламени на снимке пересчитываются под размер блока.
-    const flames = () => { const g = $(".glow > img"); if (!g?.naturalWidth) return; const k = Math.max(g.clientWidth / 1200, g.clientHeight / 800); $$(".glow i").forEach((el, i) => { const [x, y] = [[486, 334], [671, 234], [848, 106]][i]; el.style.left = g.offsetLeft + (g.clientWidth - 1200 * k) * 0.6 + x * k + "px"; el.style.top = g.offsetTop + (g.clientHeight - 800 * k) * 0.4 + y * k + "px"; }); };
+    const flames = () => { const g = $(".glow > img"); if (!g?.naturalWidth) return; const nw = g.naturalWidth, nh = g.naturalHeight, k = Math.max(g.clientWidth / nw, g.clientHeight / nh); $$(".glow i").forEach((el, i) => { const [x, y] = [[.302, .55], [.499, .45], [.235, .135], [.092, .30], [.437, .285]][i]; el.style.left = (g.clientWidth - nw * k) * 0.5 + (1 - x) * nw * k + "px"; el.style.top = (g.clientHeight - nh * k) * 0.55 + y * nh * k + "px"; }); };
     on($(".glow > img"), "load", flames); on(window, "resize", flames); flames();
 
     const seen = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: 0.25 });
