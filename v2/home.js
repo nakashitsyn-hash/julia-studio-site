@@ -58,7 +58,7 @@ window.HOME2 = (api) => {
   <section class="shelf"><div class="wrap s2__h"><h2>Косметика, с которой работают в студии</h2><a class="more" href="#/kosmetika">Весь каталог${ic("chev")}</a>${rail("r1", "Косметика")}</div>
     <div class="shelf__r" id="r1">${shelf.map((p) => `<a class="niche" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><span class="niche__p"><img src="${B}${esc(p.image)}?v=18" alt="" loading="lazy" width="600" height="600"></span><span class="tag">${esc(p.brand)}</span><b>${esc(p.name)}</b></a>`).join("")}</div></section>
 
-  <section class="s2 wrap who"><div class="who__p">${pic("u-care", "Уход за лицом")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
+  <section class="s2 wrap who"><div class="who__p">${pic("u-arm", "Массаж руки")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
 
   <section class="s2 wrap"><div class="s2__h"><h2>Выгодно на курс</h2><a class="more" href="#/akcii">Все предложения${ic("chev")}</a></div><div class="deals">${OFFERS.slice(0, 4).map(([, t, d, h]) => `<a href="${h}"><h3>${nb(t)}</h3><p>${esc(d)}</p>${ic("chev")}</a>`).join("")}</div></section>
 

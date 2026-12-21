@@ -193,7 +193,7 @@
   const offers = () => ({ t: "Акции", u: "/#discounts", h: `${crumbs(["Акции"])}<section class="sec sec--first wrap"><h1>Акции и абонементы</h1>${ask("действующие акции. На сайте висят старые афиши: прессотерапия там 700 ₽ при цене 900 ₽, карбоновый пилинг 1 700 ₽ при цене 2 300 ₽. Здесь собраны условия со страниц услуг")}<div class="grid grid--3">${OFFERS.map(offer).join("")}</div></section>
       <section class="sec wrap"><div class="top"><div class="top__t"><h2>Подарочный сертификат</h2><p>На процедуру или программу. Забрать его можно в студии.</p>${book("Заказать сертификат", "Подарочный сертификат")}</div><div class="top__p cert"><img src="${B}img/cert.webp?v=9" alt="Образец подарочного сертификата"></div></div></section>${cta()}` });
 
-  const about = () => ({ t: "О студии", u: "/#team", h: `${crumbs(["О студии"])}<div class="wrap"><div class="top"><div class="top__t"><h1>О студии</h1><p>«Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства».</p><p>Юлия Евсеичева</p>${book("Записаться")}</div><div class="top__p">${pic("h1", "Юлия Евсеичева у вывески студии", 1)}</div></div></div>
+  const about = () => ({ t: "О студии", u: "/#team", h: `${crumbs(["О студии"])}<div class="wrap"><div class="top"><div class="top__t"><h1>О студии</h1><p>«Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства».</p><p>Юлия Евсеичева</p>${book("Записаться")}</div><div class="top__p">${pic("h1", window.PICS ? "" : "Юлия Евсеичева у вывески студии", 1)}</div></div></div>
       <section class="sec wrap">${head("Мастера")}<div class="team"><div class="card tile"><div class="tile__p">${pic("g7", "Юлия Евсеичева")}</div><div class="tile__b"><h3>Юлия Евсеичева</h3><p>Косметолог, топ-мастер перманентного макияжа. Медицинский стаж 14 лет.</p></div></div><div class="card tile"><div class="tile__p">${pic("art-lotus")}</div><div class="tile__b"><h3>Елена</h3><p>Мастер перманентного макияжа.</p></div></div></div>${ask("состав команды, фото и специализации. На нынешнем сайте пункт «Наша команда» в меню есть, а самого раздела нет")}</section>
       ${window.PICS ? "" : `<section class="sec wrap">${head("Фото студии")}<div class="gal">${["g13", "g2", "g10", "g14", "g5", "g9", "g12", "g15", "g11", "g3", "g8", "g6"].map((g, i) => `<button data-pic="${g}" aria-label="Открыть фото ${i + 1}"><img class="photo" src="${B}img/${g}.webp?v=9" alt="" loading="lazy"></button>`).join("")}</div></section>`}${cta()}` });
 
@@ -282,7 +282,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, ""), [a = "", b, ...r] = h.split("/"), c = r.map(decodeURIComponent).join("/");
     const pages = {
-      "": () => (window.HOME2 ? window.HOME2(api) : home()), akcii: offers, "o-studii": about, kontakty: contacts,
+      "": () => (window.HOME2 ? window.HOME2(api) : home()), akcii: offers, "o-studii": about, kontakty: () => (window.KONT2 ? window.KONT2({ ...api, crumbs }) : contacts()),
       uslugi: () => (!b ? services() : b === "gruppa" ? services(c) : c ? procedure(b, c) : category(b)),
       kosmetika: () => (b === "tovar" ? product(c) : shop(b)),
       politika: () => legal("Политика обработки персональных данных", "/tpost/i183dorjt1…"),

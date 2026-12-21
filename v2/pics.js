@@ -16,5 +16,5 @@ window.PICS = {
   "@stoun": "u-stones", "@manual": "u-massage", "@obrtodeyalo": "art-towels", "@aravia": "ai-roll", "@vodorosli": "u-bath",
   "@spamed": "u-tea", "@spahealth": "u-massage", "@tallasoterapy": "u-robes", "@veliniya": "u-scrub", "@kleopatra": "u-salt", "@afrodita": "ai-legs",
   "@epilyaciya": "u-legs", "@page55050131.html": "u-laserface",
-  h1: "u-glow", g7: "ai-bloom", g2: "art-tray",
+  h1: "art-candles", g7: "ai-bloom", g2: "art-tray",
 };
