@@ -2,7 +2,7 @@
 .v2 {
   /* «Медь»: цвета сняты с эскиза, который выбрал заказчик (тёплый беж с розовым, карамельная медь, почти чёрный коричневый текст) */
   --bg: #F9EEEA; --bg-2: #F6E6DE; --card: #FBF2EC; --card-2: #F7E8DF; --paper: #FCF4EF;
-  --ink: #2B1810; --ink-2: #4E3B31; --muted: #705D52; --wine: #A1613F;
+  --ink: #2B1810; --ink-2: #4E3B31; --muted: #67544A; --wine: #A1613F;
   --copper: var(--wine); --copper-1: var(--wine); --copper-2: var(--wine);
   --wine-2: #B9784F; --wine-3: #86492D; --wine-t: #7E4226; --pale: color-mix(in srgb, var(--blush) 55%, #fff); --dim: color-mix(in srgb, var(--blush) 62%, var(--wine));
   --l1: #FFF7EE; --l2: #F9DED2; --l3: #E3837F; --lsat: .78;
@@ -27,12 +27,12 @@
 .v2 .strip { background: var(--ink); color: var(--pale); }
 .v2 .strip b { color: var(--glow); }
 
-[data-tone="pudra"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 84%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FFFCFB; --bg-2: #F8E7E4; --ink: #4A2A33; --ink-2: #775760; --muted: #8E6F77; --wine: #93485F; --wine-2: #AE6177; --wine-3: #74364A; --gold: #B58C4A; --line: #F0DCD9; --blush: #F8E3E0; --glow: #F5D394; --l1: #FFF6ED; --l2: #FBDBDA; --l3: #D96B87; --p0: #FFF1E6; --p1: #B48FD0; --p2: #EE7F92; --p3: #F59F7C; --p4: #F6C45E; }
+[data-tone="pudra"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FFFCFB; --bg-2: #F8E7E4; --ink: #4A2A33; --ink-s: #775760; --muted: #8E6F77; --wine: #93485F; --wine-2: #AE6177; --wine-3: #74364A; --gold: #B58C4A; --line: #F0DCD9; --blush: #F8E3E0; --glow: #F5D394; --l1: #FFF6ED; --l2: #FBDBDA; --l3: #D96B87; --p0: #FFF1E6; --p1: #B48FD0; --p2: #EE7F92; --p3: #F59F7C; --p4: #F6C45E; }
 /* цветовые гаммы: переключатель в верхней полоске, в ссылке ?c=shalfey и т. д. */
-[data-tone="shalfey"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 84%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FCFDF9; --bg-2: #E6EDE1; --ink: #2E3F36; --ink-2: #5A6B61; --muted: #73837A; --wine: #4F7A68; --wine-2: #6E9884; --wine-3: color-mix(in srgb, #6E9884 75%, #000); --gold: #A28747; --line: #DCE5D8; --blush: #E2EADD; --glow: #F3D49C;  --l1: #FFF9EE; --l2: #FBE3DC; --l3: #E08C8F; --p0: #F5F6EA; --p1: #6FA58A; --p2: #A9C46C; --p3: #F0B35F; --p4: #EE8E7B; }
-[data-tone="lavanda"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 84%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FDFCFF; --bg-2: #EDE7F5; --ink: #3A2D52; --ink-2: #665A7D; --muted: #807595; --wine: #7A5DA3; --wine-2: #957BBD; --wine-3: color-mix(in srgb, #957BBD 75%, #000); --gold: #A88746; --line: #E5DDF0; --blush: #E9E1F3; --glow: #F5D59E;  --l1: #FFFAF4; --l2: #EADCF6; --l3: #9A6BC4; --p0: #F6F0FC; --p1: #7C8FE0; --p2: #B47BD8; --p3: #EF86B4; --p4: #F7BE6A; }
-[data-tone="karamel"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 84%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FFFDF9; --bg-2: #F5EADA; --ink: #463227; --ink-2: #6E5A4C; --muted: #877262; --wine: #9C6440; --wine-2: #B9805A; --wine-3: color-mix(in srgb, #B9805A 75%, #000); --gold: #AE8540; --line: #EDE0CD; --blush: #F3E6D3; --glow: #F5CF86;  --l1: #FFF9EC; --l2: #FBE0C4; --l3: #E08A5B; --p0: #FFF4E2; --p1: #B8654A; --p2: #E58A52; --p3: #F2B24E; --p4: #F7D98A; }
-[data-tone="more"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 84%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FAFDFD; --bg-2: #E2EEEF; --ink: #23414A; --ink-2: #4E6A73; --muted: #67818A; --wine: #3B7887; --wine-2: #5996A4; --wine-3: color-mix(in srgb, #5996A4 75%, #000); --gold: #A0874A; --line: #D6E6E8; --blush: #DCEBEC; --glow: #F6D8A4;  --l1: #FFFAF3; --l2: #FBDFD9; --l3: #E8837F; --p0: #EEF7F6; --p1: #4C9DB5; --p2: #6FC3B2; --p3: #F2C46B; --p4: #F08F7C; }
+[data-tone="shalfey"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FCFDF9; --bg-2: #E6EDE1; --ink: #2E3F36; --ink-s: #5A6B61; --muted: #73837A; --wine: #4F7A68; --wine-2: #6E9884; --wine-3: color-mix(in srgb, #6E9884 75%, #000); --gold: #A28747; --line: #DCE5D8; --blush: #E2EADD; --glow: #F3D49C;  --l1: #FFF9EE; --l2: #FBE3DC; --l3: #E08C8F; --p0: #F5F6EA; --p1: #6FA58A; --p2: #A9C46C; --p3: #F0B35F; --p4: #EE8E7B; }
+[data-tone="lavanda"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FDFCFF; --bg-2: #EDE7F5; --ink: #3A2D52; --ink-s: #665A7D; --muted: #807595; --wine: #7A5DA3; --wine-2: #957BBD; --wine-3: color-mix(in srgb, #957BBD 75%, #000); --gold: #A88746; --line: #E5DDF0; --blush: #E9E1F3; --glow: #F5D59E;  --l1: #FFFAF4; --l2: #EADCF6; --l3: #9A6BC4; --p0: #F6F0FC; --p1: #7C8FE0; --p2: #B47BD8; --p3: #EF86B4; --p4: #F7BE6A; }
+[data-tone="karamel"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FFFDF9; --bg-2: #F5EADA; --ink: #463227; --ink-s: #6E5A4C; --muted: #877262; --wine: #9C6440; --wine-2: #B9805A; --wine-3: color-mix(in srgb, #B9805A 75%, #000); --gold: #AE8540; --line: #EDE0CD; --blush: #F3E6D3; --glow: #F5CF86;  --l1: #FFF9EC; --l2: #FBE0C4; --l3: #E08A5B; --p0: #FFF4E2; --p1: #B8654A; --p2: #E58A52; --p3: #F2B24E; --p4: #F7D98A; }
+[data-tone="more"] .v2 { --wine-t: color-mix(in srgb, var(--wine) 76%, var(--ink)); --paper: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --bg: #FAFDFD; --bg-2: #E2EEEF; --ink: #23414A; --ink-s: #4E6A73; --muted: #67818A; --wine: #3B7887; --wine-2: #5996A4; --wine-3: color-mix(in srgb, #5996A4 75%, #000); --gold: #A0874A; --line: #D6E6E8; --blush: #DCEBEC; --glow: #F6D8A4;  --l1: #FFFAF3; --l2: #FBDFD9; --l3: #E8837F; --p0: #EEF7F6; --p1: #4C9DB5; --p2: #6FC3B2; --p3: #F2C46B; --p4: #F08F7C; }
 
 /* шапка: золотой логотип вместо набранного названия */
 .v2 .head { background: var(--blush); border: 0; }
@@ -579,3 +579,9 @@
 .v2 :is(.rail, .menu, .cos__f)::-webkit-scrollbar-thumb:hover { background: var(--wine-3); }
 .v2 .rail::-webkit-scrollbar-track { margin-inline: 4px; }
 @supports not selector(::-webkit-scrollbar) { .v2 :is(.rail, .menu, .cos__f) { scrollbar-width: thin; scrollbar-color: var(--wine-2) transparent; } }
+/* тусклая картинка под всеми страницами: одним тоном, цвет из текущей гаммы, при прокрутке стоит на месте */
+.v2::before { content: ""; position: fixed; z-index: -1; inset: 0; height: 100lvh; pointer-events: none; opacity: .29; background: color-mix(in srgb, var(--wine-2) 78%, var(--glow));
+  -webkit-mask: url("../img/fon-lotos.webp?v=2") calc(100% + 24vw) calc(100% + 20vh) / max(92vw, 1100px) auto no-repeat; mask: url("../img/fon-lotos.webp?v=2") calc(100% + 24vw) calc(100% + 20vh) / max(92vw, 1100px) auto no-repeat; }
+@media (max-width: 760px) { .v2::before { -webkit-mask-size: 190vw auto; mask-size: 190vw auto; -webkit-mask-position: calc(100% + 80vw) calc(100% + 40px); mask-position: calc(100% + 80vw) calc(100% + 40px); } }
+/* мелкие подписи в дополнительных гаммах темнее, чтобы читались поверх картинки */
+[data-tone] .v2 { --ink-2: color-mix(in srgb, var(--ink) 38%, var(--ink-s)); --muted: var(--ink-2); }
