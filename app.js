@@ -48,7 +48,7 @@
   };
 
   // ---------- кусочки ----------
-  const pic = (name, alt = "", eager, img = window.PICS?.[name] || name) => (img ? `<img class="photo" src="${B}img/${img}.webp?v=16" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>` : `<span class="ph">${ic("lotus")}</span>`);
+  const pic = (name, alt = "", eager, img = window.PICS?.[name] || name) => (img ? `<img class="photo" src="${B}img/${img}.webp?v=18" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}>` : `<span class="ph">${ic("lotus")}</span>`);
   const ask = (t) => (t ? `<p class="ask"><b>Уточнить у студии:</b> ${esc(t)}.</p>` : "");
   const crumbs = (...a) => `<nav class="crumbs wrap" aria-label="Путь">${[["Главная", "#/"], ...a].map(([t, h], i, l) => (i < l.length - 1 ? `<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(t)}</span>`)).join("")}</nav>`;
   const book = (label, what = "", cls = "") => `<button class="btn ${cls}" data-book="${esc(what)}">${ic("cal")}${label}</button>`;
@@ -61,9 +61,9 @@
   };
   // Мягкий перенос для длинных слов вроде «Себобалансирующий»: русских словарей переноса в браузерах часто нет.
   const soft = (t) => t.replace(/([а-яё]{5,})(ирующ|ивающ)(?=[а-яё]{2})/gi, "$1&shy;$2");
-  const good = (p) => `<a class="card good" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><div class="good__p">${p.image ? `<img src="${B}${esc(p.image)}?v=16" alt="" width="600" height="600" loading="lazy">` : ""}</div><div class="good__b"><span class="tag">${esc(p.brand)}</span><b>${soft(esc(p.name))}</b><span>${esc(p.volume)}</span></div></a>`;
+  const good = (p) => `<a class="card good" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><div class="good__p">${p.image ? `<img src="${B}${esc(p.image)}?v=18" alt="" width="600" height="600" loading="lazy">` : ""}</div><div class="good__b"><span class="tag">${esc(p.brand)}</span><b>${soft(esc(p.name))}</b><span>${esc(p.volume)}</span></div></a>`;
   const head = (h, link, text) => `<div class="sec__h"><h2>${h}</h2>${link ? `<a class="more" href="${link}">${text}${ic("chev")}</a>` : ""}</div>`;
-  const cta = () => `<section class="sec wrap"><div class="band band--cta"><img class="band__pic" src="${B}img/candles.webp?v=16" alt=""><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p></div><div>${book("Выбрать услугу и записаться")}</div></div></section>`;
+  const cta = () => `<section class="sec wrap"><div class="band band--cta"><img class="band__pic" src="${B}img/candles.webp?v=18" alt=""><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p></div><div>${book("Выбрать услугу и записаться")}</div></div></section>`;
   const careFor = (key) => {
     const l = (CARE[key] || []).map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
     return l.length ? `<section class="sec wrap">${head("Уход дома после процедуры", "#/kosmetika", "Вся косметика")}${ask("подборку средств, её составлял не косметолог")}<div class="rail">${l.map(good).join("")}</div></section>` : "";
@@ -83,11 +83,11 @@
   // ---------- страницы: t — заголовок, u — нынешний адрес, h — разметка, after — обработчики ----------
   const home = () => ({ t: "Студия красоты и SPA в Шуе", u: "/", h: `
     <section class="hero"><div class="hero__in"><picture class="hero__bg"><source media="(max-width: 640px)" srcset="${B}img/hero.webp?v=13"><img src="${B}img/hero-mid.webp?v=13" srcset="${B}img/hero-mid.webp?v=13 2200w, ${B}img/hero-wide.webp?v=13 4400w" sizes="max(100vw, 1430px)" alt="" fetchpriority="high"></picture>
-      <div class="hero__txt"><div class="hero__logo"><img class="hero__lotus" src="${B}img/lotus.webp?v=16" alt=""><img src="${B}img/logo.webp?v=9" alt="Julia Studio beauty and spa"></div><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p>${book("Записаться")}</div></div></section>
+      <div class="hero__txt"><div class="hero__logo"><img class="hero__lotus" src="${B}img/lotus.webp?v=18" alt=""><img src="${B}img/logo.webp?v=9" alt="Julia Studio beauty and spa"></div><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p>${book("Записаться")}</div></div></section>
     <section class="sec wrap">${head("Направления услуг", "#/uslugi", "Все услуги")}<div class="dirs">${GROUPS.map((g) => `<a class="card dir" href="#/uslugi/gruppa/${g.id}">${ic(g.icon)}<span>${g.br}</span>${go}</a>`).join("")}</div></section>
     <section class="sec wrap">${head("Популярные услуги", "#/uslugi", "Весь каталог услуг")}<div class="pops">${["resolady", "s24", "bbglowskin"].map((s) => PROC.get(s)).map((p) => `<a class="card pop" href="${procUrl(p)}">${pic(p.img)}<div class="pop__b"><h3>${esc(p.name)}</h3><div class="price">${nb(from(p))}</div><div class="dur">${esc(p.dur)}</div>${go}</div></a>`).join("")}</div>
       ${ask("какие три услуги показать здесь. На эскизе третьим был «Скульптурный массаж лица» за 1 500 ₽, на сайте такой услуги нет")}</section>
-    <section class="sec wrap"><div class="band band--shop"><img class="band__pic" src="${B}img/banner.webp?v=16" alt=""><div><h2>Профессиональная<br>косметика</h2><p>Kosmoteros, LeviSsime и ARIECO для ухода за лицом и телом дома</p></div><div><a class="btn" href="#/kosmetika">Перейти в каталог${ic("chev")}</a></div></div></section>
+    <section class="sec wrap"><div class="band band--shop"><img class="band__pic" src="${B}img/banner.webp?v=18" alt=""><div><h2>Профессиональная<br>косметика</h2><p>Kosmoteros, LeviSsime и ARIECO для ухода за лицом и телом дома</p></div><div><a class="btn" href="#/kosmetika">Перейти в каталог${ic("chev")}</a></div></div></section>
     <section class="sec wrap why"><h2>Почему выбирают <span class="name">Julia Studio</span></h2><div>${ic("cal")}Заявка за минуту, время подберёт администратор</div><div>${ic("heart")}Косметолог Юлия Евсеичева, медицинский стаж 14 лет</div><div>${ic("gem")}Аппараты Liftera, EMSculpt, MBT Honor Ice</div><div>${ic("lotus")}Кедровая бочка и SPA для двоих</div></section>
     <section class="sec wrap">${head("Выгодно на курс", "#/akcii", "Все предложения")}<div class="grid grid--3">${OFFERS.slice(0, 3).map(offer).join("")}</div></section>
     <section class="sec wrap">${head("Наша студия", "#/o-studii", "О студии")}<div class="grid grid--3">${["g13", "g2", "g12"].map((g) => `<a class="card tile" href="#/o-studii"><div class="tile__p">${pic(g, "Интерьер студии")}</div></a>`).join("")}</div></section>${cta()}` });
@@ -184,7 +184,7 @@
     const sim = PRODUCTS.filter((x) => x !== p && x.type === p.type && x.concerns.some((c) => p.concerns.includes(c))).slice(0, 8);
     const text = [["Описание", p.about], ["Активные компоненты", p.actives], ["Способ применения", p.usage]].filter((x) => x[1]);
     return { t: p.name, u: p.brand === "ARIECO" ? "new" : "/" + p.brand.toLowerCase(), h: `${crumbs(["Косметика", "#/kosmetika"], [p.brand, "#/kosmetika/" + p.brand.toLowerCase()], [p.name])}
-      <div class="wrap good1"><div class="card good1__p">${p.image ? `<img src="${B}${esc(p.image)}?v=16" alt="${esc(p.name)}" width="600" height="600">` : ""}</div><div class="stack"><div><span class="tag">${esc([p.brand, p.line].filter(Boolean).join(" · "))}</span><h1>${esc(p.name)}</h1><p class="dur">${esc(p.volume)}</p></div>${p.short ? `<p>${esc(p.short)}</p>` : ""}
+      <div class="wrap good1"><div class="card good1__p">${p.image ? `<img src="${B}${esc(p.image)}?v=18" alt="${esc(p.name)}" width="600" height="600">` : ""}</div><div class="stack"><div><span class="tag">${esc([p.brand, p.line].filter(Boolean).join(" · "))}</span><h1>${esc(p.name)}</h1><p class="dur">${esc(p.volume)}</p></div>${p.short ? `<p>${esc(p.short)}</p>` : ""}
       <p class="hint">${ic("tag")}Цену и наличие подскажет администратор</p><div>${book("Спросить о средстве", `${p.brand}: ${p.name}, ${p.volume}`)}</div>
       <div class="card box">${text.map(([h, t], i) => `<details${i ? "" : " open"}><summary>${h}${ic("chev")}</summary><div class="pre">${esc(t)}</div></details>`).join("")}</div></div></div>
       <section class="sec wrap">${sim.length ? `${head("Похожие средства")}<div class="rail">${sim.map(good).join("")}</div>` : ""}</section>` };

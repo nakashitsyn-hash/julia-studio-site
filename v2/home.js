@@ -3,7 +3,7 @@ window.HOME2 = (api) => {
   "use strict";
   const { B, esc, nb, ic, pic, book, ask, from, catFrom, procUrl, PROC, OFFERS, openBook } = api;
   const { GROUPS, CATS, PRODUCTS, SITE } = window;
-  const img = (n, alt = "", cls = "") => `<img class="${cls}" src="${B}img/${n}.webp?v=16" alt="${esc(alt)}">`;
+  const img = (n, alt = "", cls = "") => `<img class="${cls}" src="${B}img/${n}.webp?v=18" alt="${esc(alt)}">`;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Вокруг лотоса четыре направления; цветок наклоняется к тому, на которое навели.
@@ -36,7 +36,7 @@ window.HOME2 = (api) => {
 
   return { t: "Студия красоты и SPA в Шуе", u: "/", h: `
   <section class="bloom"><div class="fx" data-fx="mesh" aria-hidden="true"></div><div class="fx fx--rays" data-fx="rays" aria-hidden="true"></div><div class="wrap bloom__h"><h1>Студия красоты и SPA в Шуе</h1><p>Уход за лицом и телом, аппаратная косметология и профессиональная косметика</p></div>
-    <div class="lotus" id="lotus"><i></i><i></i><i></i><canvas aria-hidden="true"></canvas><img class="lotus__0" src="${B}img/art-lotus.webp?v=16" alt="" hidden>${ways}</div>
+    <div class="lotus" id="lotus"><i></i><i></i><i></i><canvas aria-hidden="true"></canvas><img class="lotus__0" src="${B}img/art-lotus.webp?v=18" alt="" hidden>${ways}</div>
     <form class="quick" id="quick"><label><span>Что хотите сделать</span><select name="s"><option value="">Помогите выбрать</option>${GROUPS.map((g) => `<optgroup label="${g.name}">${g.cats.map((c) => `<option>${esc(CATS[c].name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label><span>День</span><select name="d"><option>Любой</option><option>Будни</option><option>Выходные</option></select></label><label><span>Время</span><select name="h"><option>Любое</option><option>Утро</option><option>День</option><option>Вечер</option></select></label><button class="btn">Записаться</button></form></section>
 
@@ -46,7 +46,7 @@ window.HOME2 = (api) => {
     <div class="fold" id="fold">${GROUPS.map((g, i) => `<div class="fold__i${i ? "" : " on"}">${pic(DIRS[g.id][0]).replace("<img", `<img style="object-position:${DIRS[g.id][1]}"`)}<div class="fold__b"><h3><a href="#/uslugi/gruppa/${g.id}">${g.name}</a></h3><div class="fold__l"><div>${g.cats.map((c) => `<a href="#/uslugi/${c}"><span>${esc(CATS[c].name)}</span><b>${nb(catFrom(CATS[c]) || "")}</b></a>`).join("")}</div></div></div></div>`).join("")}</div></section>
 
   <section class="rit wrap" id="rit" style="--n:${RITUAL.length}"><div class="rit__s"><div class="fx" data-fx="dusk" aria-hidden="true"></div><div class="wrap rit__g">
-      <div class="dial"><div class="dial__p">${RITUAL.map(([, , , , p, pos], i) => `<img src="${B}img/${p}.webp?v=16" alt="" style="object-position:${pos}" class="${i ? "" : "on"}">`).join("")}</div>
+      <div class="dial"><div class="dial__p">${RITUAL.map(([, , , , p, pos], i) => `<img src="${B}img/${p}.webp?v=18" alt="" style="object-position:${pos}" class="${i ? "" : "on"}">`).join("")}</div>
         <svg viewBox="0 0 200 200" aria-hidden="true">${RITUAL.map(([s, l]) => `<circle cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="${l - 1} 90" stroke-dashoffset="${-s}"/>`).join("")}${RITUAL.map(([s]) => `<circle class="go" cx="100" cy="100" r="96" pathLength="90" stroke-dasharray="0 90" stroke-dashoffset="${-s}"/>`).join("")}</svg></div>
       <div class="rit__t"><h2>«Ложка мёда» по&nbsp;минутам</h2><ol>${RITUAL.map(([s, , t, d], i) => `<li class="${i ? "" : "on"}"><button type="button" data-step="${i}"><time>${clock(s)}</time><span>${t}</span></button><p>${d}</p></li>`).join("")}</ol>
         <div class="rit__f"><a class="btn btn--light" href="${procUrl(PROC.get("spamed"))}">О программе, ${nb(from(PROC.get("spamed")))}</a><a href="#/uslugi/spa">Другие SPA-программы</a></div></div>
@@ -56,7 +56,7 @@ window.HOME2 = (api) => {
     <div class="need__p" id="np" role="tabpanel" aria-labelledby="nt0"><div class="need__i">${pic(NEEDS[0][1], "", 1)}</div><div class="need__b"><div id="nl">${needList(0)}</div>${book("Спросить администратора", "Помогите подобрать процедуру")}</div></div></section>
 
   <section class="shelf"><div class="wrap s2__h"><h2>Косметика, с которой работают в студии</h2><a class="more" href="#/kosmetika">Весь каталог${ic("chev")}</a>${rail("r1", "Косметика")}</div>
-    <div class="shelf__r" id="r1">${shelf.map((p) => `<a class="niche" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><span class="niche__p"><img src="${B}${esc(p.image)}?v=16" alt="" loading="lazy" width="600" height="600"></span><span class="tag">${esc(p.brand)}</span><b>${esc(p.name)}</b></a>`).join("")}</div></section>
+    <div class="shelf__r" id="r1">${shelf.map((p) => `<a class="niche" href="#/kosmetika/tovar/${encodeURIComponent(p.id)}"><span class="niche__p"><img src="${B}${esc(p.image)}?v=18" alt="" loading="lazy" width="600" height="600"></span><span class="tag">${esc(p.brand)}</span><b>${esc(p.name)}</b></a>`).join("")}</div></section>
 
   <section class="s2 wrap who"><div class="who__p">${pic("u-care", "Уход за лицом")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
 
@@ -73,7 +73,7 @@ window.HOME2 = (api) => {
     // Объёмный лотос: поворачивается за курсором и к направлению, на которое навели.
     const cvs = $("#lotus canvas");
     let fl = null;
-    try { fl = new URLSearchParams(location.search).get("lotus") === "3d" || !window.PHOTO_LOTUS ? window.LOTUS(cvs) : window.PHOTO_LOTUS(cvs, B + "img/lotus-photo.webp?v=1"); cvs.flower = fl; } catch (e) { console.warn(e); }
+    try { fl = new URLSearchParams(location.search).get("lotus") === "3d" || !window.PHOTO_LOTUS ? window.LOTUS(cvs) : window.PHOTO_LOTUS(cvs, B + "img/lotus-parts.webp?v=1"); cvs.flower = fl; } catch (e) { console.warn(e); }
     if (!fl) { cvs.hidden = true; $(".lotus__0").hidden = false; }
     else {
       ac.signal.addEventListener("abort", fl.stop);
@@ -123,24 +123,8 @@ window.HOME2 = (api) => {
 
     $$("[data-rail]").forEach((b) => on(b, "click", () => { const r = $("#" + b.dataset.rail); r.scrollBy({ left: b.dataset.d * r.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" }); }));
 
-    // Ленту с косметикой можно тянуть мышью: она идёт за курсором, после отпускания докатывается и встаёт на карточку.
-    $$(".shelf__r").forEach((r) => {
-      let x0 = 0, s0 = 0, moved = 0, v = 0, lx = 0, lt = 0, spin = 0, down = false;
-      const glide = () => { v *= .91; r.scrollLeft -= v; if (Math.abs(v) > .4) spin = requestAnimationFrame(glide); else { r.classList.remove("drag"); spin = 0; } };
-      on(r, "pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; cancelAnimationFrame(spin); down = true; moved = 0; v = 0; x0 = lx = e.clientX; lt = e.timeStamp; s0 = r.scrollLeft; });
-      on(window, "pointermove", (e) => {
-        if (!down) return;
-        const dx = e.clientX - x0;
-        if (!moved && Math.abs(dx) < 6) return;
-        if (!moved) { r.classList.add("drag"); r.setPointerCapture?.(e.pointerId); }
-        moved = 1; r.scrollLeft = s0 - dx;
-        const dt = Math.max(1, e.timeStamp - lt); v = ((e.clientX - lx) / dt) * 16; lx = e.clientX; lt = e.timeStamp;
-      });
-      on(window, "pointerup", () => { if (!down) return; down = false; if (moved && !calm && Math.abs(v) > 1) spin = requestAnimationFrame(glide); else r.classList.remove("drag"); });
-      // если ленту тянули, клик по карточке не открывает товар
-      on(r, "click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, { capture: true });
-      on(r, "dragstart", (e) => e.preventDefault());
-    });
+    // Ленту с косметикой можно тянуть мышью (rail.js).
+    $$(".shelf__r").forEach(window.DRAG);
 
     // Блики сидят на огоньках свечей: координаты пламени на снимке пересчитываются под размер блока.
     const flames = () => { const g = $(".glow > img"); if (!g?.naturalWidth || !g.clientHeight) return; const nw = g.naturalWidth, nh = g.naturalHeight, k = Math.max(g.clientWidth / nw, g.clientHeight / nh); $$(".glow i").forEach((el, i) => { const [x, y] = [[.6915, .64], [.7375, .27], [.8025, .27]][i]; el.style.left = g.offsetLeft + (g.clientWidth - nw * k) + x * nw * k + "px"; el.style.top = g.offsetTop + (g.clientHeight - nh * k) * .5 + y * nh * k + "px"; }); };
