@@ -1,0 +1,31 @@
+/* Копия «как будет на Tilda»: подключается после v2.css, здесь только отличия. */
+/* меню «Услуги»: колонки ссылок без сменяющихся фото */
+.tl .mega > .wrap { padding: 26px 30px 28px; border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--e3); pointer-events: auto; width: calc(100% - 2 * var(--g)); max-width: var(--w); }
+.tl .mega h3 { font-size: 21px; } .tl .mega a:hover { color: var(--wine-t); }
+/* фон первого экрана и программы: обычный градиент */
+.tl .bloom { background: radial-gradient(60% 80% at 74% 42%, color-mix(in srgb, var(--paper) 88%, transparent), transparent), linear-gradient(180deg, var(--blush), color-mix(in srgb, var(--blush) 60%, var(--bg))); }
+.tl .rit__s { background: linear-gradient(115deg, color-mix(in srgb, var(--ink) 74%, var(--wine)), color-mix(in srgb, var(--ink) 88%, var(--wine))); }
+.tl .bloom .fx, .tl .rit .fx { display: none; }
+/* поля форм: родные списки браузера в цветах сайта */
+.tl select { appearance: none; padding-right: 44px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237E4226' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 16px center / 18px no-repeat; cursor: pointer; }
+.tl .quick select { width: 100%; min-height: 58px; padding: 0 46px 0 20px; border: 0; border-radius: 29px; font-size: 16px; font-weight: 500; color: var(--ink); box-shadow: var(--e2); text-overflow: ellipsis; }
+.tl .inp { border-radius: 24px; }
+/* карточки направлений */
+.tcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tcard { display: flex; flex-direction: column; padding-bottom: 14px; border-radius: 24px; overflow: hidden; background: var(--card); box-shadow: var(--e1); }
+.tcard__p { display: block; aspect-ratio: 4 / 3; overflow: hidden; } .tcard__p img { width: 100%; height: 100%; object-fit: cover; }
+.tcard h3 { padding: 20px 20px 10px; font-size: 24px; }
+.tcard__r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 20px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.3; }
+.tcard__r b { font-weight: 500; white-space: nowrap; color: var(--wine-t); } .tcard a:hover { color: var(--wine-t); }
+/* каталог: ровная сетка карточек */
+.tl .filt { grid-template-columns: 2fr 1fr 1fr; }
+/* подписи «Чем собрано» */
+.made { display: none; }
+.show-made [data-made] { position: relative; outline: 2px dashed var(--wine); outline-offset: 6px; }
+.show-made [data-made="code"] { outline-color: #2F6F86; }
+.show-made .made { position: absolute; z-index: 9; left: 10px; top: 10px; display: block; max-width: calc(100% - 20px); width: max-content; padding: 7px 13px 8px; border-radius: 10px; background: var(--wine-3); color: #fff; font: 400 14px/1.35 var(--sans); text-align: left; }
+.show-made [data-made="code"] > .made { background: #235668; }
+.show-made .kont__t { padding-top: 56px; }
+.made b { margin-right: 8px; font-weight: 600; }
+@media (max-width: 1100px) { .tcards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .tcards { grid-template-columns: 1fr; } .tcard__p { aspect-ratio: 16 / 9; } .tl .quick select { min-height: 52px; padding-inline: 16px 40px; background-position: right 12px center; } .tl .filt { grid-template-columns: 1fr; } }
