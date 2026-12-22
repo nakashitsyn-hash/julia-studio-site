@@ -25,6 +25,8 @@ window.HOME2 = (api) => {
     ["Убрать лишние волосы", "u-legs", ["epilyaciya", "page55050131.html"]],
     ["Обновить кожу", "u-peel", ["prxt33", "peelcl3", "ferul", "pilingface"]],
   ];
+  // акции на главной: номер в списке OFFERS и фото, первая показана крупно
+  const DEALS = [[2, "u-waist"], [0, "u-device"], [1, "u-tub"], [3, "ai-device"]];
   const needList = (i) => NEEDS[i][2].map((s) => PROC.get(s)).filter(Boolean).map((p) => `<a href="${procUrl(p)}"><span>${esc(p.name)}</span><b>${nb(from(p))}</b></a>`).join("");
 
   const DIRS = { face: ["u-hydra", "62% 50%"], body: ["u-stones2", "34% 50%"], tech: ["u-device", "62% 50%"], spa: ["art-candles", "72% 50%"] };
@@ -60,7 +62,7 @@ window.HOME2 = (api) => {
 
   <section class="s2 wrap who"><div class="who__p">${pic("u-arm", "Массаж руки")}</div><div class="who__t"><blockquote>Меня вдохновляет возможность сделать клиента красивее, скрыть недостатки, которые его смущают, при этом подчеркнуть достоинства.</blockquote><p><b>Юлия Евсеичева</b><br>Косметолог, топ-мастер перманентного макияжа, медицинский стаж 14 лет</p><a class="more" href="#/o-studii">О студии${ic("chev")}</a></div></section>
 
-  <section class="s2 wrap"><div class="s2__h"><h2>Выгодно на курс</h2><a class="more" href="#/akcii">Все предложения${ic("chev")}</a></div><div class="deals">${OFFERS.slice(0, 4).map(([, t, d, h]) => `<a href="${h}"><h3>${nb(t)}</h3><p>${esc(d)}</p>${ic("chev")}</a>`).join("")}</div></section>
+  <section class="s2 wrap"><div class="s2__h"><h2>Выгодно на курс</h2><a class="more" href="#/akcii">Все предложения${ic("chev")}</a></div><div class="deals">${DEALS.map(([k, im], i) => { const [, t, d, h] = OFFERS[k]; return `<a href="${h}"${i ? "" : ' class="deals__1"'}><span class="deals__p">${pic(im)}</span><span class="deals__t"><h3>${nb(t)}</h3><p>${nb(esc(d))}</p></span>${ic("chev")}</a>`; }).join("")}</div></section>
 
 
   <section class="wrap"><div class="glow">${img("candles")}<i></i><i></i><i></i><div><h2>Запишитесь на процедуру</h2><p>Оставьте заявку. Администратор перезвонит и подберёт удобное время.</p>${book("Выбрать услугу и записаться")}</div></div></section>`,
@@ -75,8 +77,11 @@ window.HOME2 = (api) => {
     let fl = null;
     try { fl = new URLSearchParams(location.search).get("lotus") === "3d" || !window.PHOTO_LOTUS ? window.LOTUS(cvs) : window.PHOTO_LOTUS(cvs, B + "img/lotus-parts.webp?v=1"); cvs.flower = fl; } catch (e) { console.warn(e); }
     // нет WebGL или браузер отобрал его у страницы: вместо анимации обычная картинка того же цветка
-    const still = () => { const im = $(".lotus__0"); if (!im) return; cvs.hidden = true; im.src = B + "img/lotus-photo.webp"; im.hidden = false; };
-    if (fl) on(cvs, "webglcontextlost", still);
+    // запасная фотография красится под гамму так же, как живой цветок
+    const tint = () => { const im = $(".lotus__0"); if (!im || im.hidden) return; const c = getComputedStyle(document.body), h = (x) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), a = Math.max(r, g, b), d = a - Math.min(r, g, b) || 1; return (a === r ? (g - b) / d : a === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60; }; const d = ((h(c.getPropertyValue("--l3").trim() || "#D96B87") - h("#D96B87") + 540) % 360) - 180; im.style.filter = `sepia(.28) hue-rotate(${(d * .45).toFixed()}deg) saturate(${parseFloat(c.getPropertyValue("--lsat")) || 1})`; };
+    on(window, "tone", tint);
+    const still = () => { const im = $(".lotus__0"); if (!im) return; cvs.hidden = true; im.src = B + "img/lotus-photo.webp"; im.hidden = false; tint(); };
+    if (fl) { on(cvs, "webglcontextlost", still); on(cvs, "slow", () => { fl.stop(); still(); }); }
     if (!fl) still();
     else {
       ac.signal.addEventListener("abort", fl.stop);
@@ -120,7 +125,7 @@ window.HOME2 = (api) => {
       $("#nl").innerHTML = needList(i);
       const box = $(".need__i"), old = [...box.children];
       box.insertAdjacentHTML("beforeend", pic(NEEDS[i][1], "", 1));
-      setTimeout(() => old.forEach((o) => o.remove()), calm ? 0 : 750);
+      setTimeout(() => old.forEach((o) => o.remove()), calm ? 0 : 460);
     };
     tabs.forEach((t, i) => { on(t, "click", () => t.getAttribute("aria-selected") !== "true" && pick(i)); on(t, "keydown", (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; pick(n); tabs[n].focus(); } }); });
 
@@ -134,7 +139,7 @@ window.HOME2 = (api) => {
     on($(".glow > img"), "load", flames); on(window, "resize", flames); flames();
 
     const seen = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: 0.25 });
-    $$(".who__p, .shelf__r").forEach((x) => seen.observe(x));
+    $$(".who__p").forEach((x) => seen.observe(x));
     ac.signal.addEventListener("abort", () => seen.disconnect());
   } };
 };

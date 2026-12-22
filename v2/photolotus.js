@@ -143,7 +143,7 @@ window.PHOTO_LOTUS = (cv, src) => {
   const tone = () => { gl.useProgram(pr); const l3 = getComputedStyle(document.body).getPropertyValue("--l3").trim() || "#D96B87"; const d = ((hueOf(l3) - hueOf("#D96B87") + 540) % 360) - 180; gl.uniform1f(u.hue, (-d * Math.PI) / 180 * .9); gl.uniform1f(u.sat, parseFloat(getComputedStyle(document.body).getPropertyValue("--lsat")) || 1); go(); };
 
   let hold = null, clock = 0, warm = 0;
-  let raf = 0, on = true, last = 0, mx = 0, my = 0, gx = 0, gy = 0, ln = 0, tl = 0, ready = false;
+  let raf = 0, on = true, last = 0, mx = 0, my = 0, gx = 0, gy = 0, ln = 0, tl = 0, ready = false, n = 0, sum = 0, gp = 0;
   const tex = gl.createTexture(), img = new Image();
   const load = () => {
     // атлас укладывается на холст со стороной-степенью двойки: так видеокарта умеет размывать его для теней
@@ -160,10 +160,13 @@ window.PHOTO_LOTUS = (cv, src) => {
   const frame = (now) => {
     raf = 0; if (!cv.isConnected) return stop(); if (!ready) return;
     // свои часы: первые кадры прогревают видеокарту невидимо, а подвисание страницы не съедает кусок движения
-    const dt = Math.min(1 / 30, last ? (now - last) / 1000 : .004); last = now;
-    if (warm < 3) warm++; else clock += dt;
+    const gap = last ? (now - last) / 1000 : .004, doze = gap > .5 && gp > .5, dt = doze ? Math.min(1, gap) : Math.min(.12, gap); last = now; gp = gap;
+    if (warm < 3) warm++; else { clock += dt; if (clock < 3 && gap > .01 && gap < .5) { n++; sum += gap; } }
+    // паузы длиннее 0,5 с подряд означают, что окно в фоне, а не слабое устройство: их не считаем.
+    // меньше семи кадров в секунду: вместо рывков показывается фотография того же цветка
+    if (n === 8 && sum / n > .15) return void cv.dispatchEvent(new Event("slow"));
     const t = calm ? 30 : clock;
-    const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(2.6e6 / Math.max(1, cv.clientWidth * cv.clientHeight))), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt((innerWidth < 760 ? 1.1e6 : 2.6e6) / Math.max(1, cv.clientWidth * cv.clientHeight))), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     // курсор догоняется плавно и с одной скоростью на любом мониторе
     const e = 1 - Math.exp(-dt * 2.6); mx += (gx - mx) * e; my += (gy - my) * e; ln += (tl - ln) * e;

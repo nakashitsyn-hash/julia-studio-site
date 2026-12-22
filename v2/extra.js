@@ -8,7 +8,7 @@
   const look = (id) => `<a class="mg__c" href="#/uslugi/${id}">${pic(CATS[id].img, "", 1)}<span><b>${esc(CATS[id].name)}</b><i>${nb(catFrom(CATS[id]) || "подробнее")}</i></span></a>`;
   mega.innerHTML = `<div class="wrap"><div class="mg"><div class="mg__g">${GROUPS.map((g) => `<div><a class="mg__t" href="#/uslugi/gruppa/${g.id}">${ic(g.icon)}${g.name}</a>${g.cats.map((c) => `<a href="#/uslugi/${c}" data-c="${c}">${CATS[c].name}</a>`).join("")}</div>`).join("")}</div><div class="mg__p">${look(first)}</div></div></div>`;
   let now = first;
-  const swap = (e) => { const id = e.target.closest("[data-c]")?.dataset.c; if (!id || id === now) return; now = id; const p = $(".mg__p", mega), old = [...p.children]; p.insertAdjacentHTML("beforeend", look(id)); setTimeout(() => old.forEach((o) => o.remove()), 500); };
+  const swap = (e) => { const id = e.target.closest("[data-c]")?.dataset.c; if (!id || id === now) return; now = id; const p = $(".mg__p", mega), old = [...p.children]; p.insertAdjacentHTML("beforeend", look(id)); setTimeout(() => old.forEach((o) => o.remove()), 260); };
   mega.addEventListener("pointerover", swap); mega.addEventListener("focusin", swap);
 
   // ---- гамма: запоминается в браузере, ссылкой передаётся через ?c=имя
@@ -25,7 +25,7 @@
     const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     root.classList.add("toning");
     const t = document.startViewTransition(go);
-    t.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(Math.max(x, innerWidth - x), innerHeight)}px at ${x}px ${y}px)`] }, { duration: 800, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+    t.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(Math.max(x, innerWidth - x), innerHeight)}px at ${x}px ${y}px)`] }, { duration: 500, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
     t.finished.finally(() => root.classList.remove("toning"));
   });
   mark();
